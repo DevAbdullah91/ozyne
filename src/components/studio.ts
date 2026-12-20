@@ -1,0 +1,142 @@
+﻿export const services = [
+  [
+    "ERP solutions",
+    "erp-solutions",
+    "Connect inventory, orders, payroll and accounting in Vault ERP. Teams can follow one sale from the warehouse to the ledger.",
+  ],
+  [
+    "Custom software",
+    "software-development",
+    "Replace spreadsheet handoffs with internal tools, client portals and APIs that connect to the software your team already uses.",
+  ],
+  [
+    "Web development",
+    "web-development",
+    "Launch a fast website, store or customer portal. We build responsive interfaces with Next.js and React and test them on mobile.",
+  ],
+  [
+    "Mobile apps",
+    "mobile-development",
+    "Bring shopping, booking and account management to iOS and Android with native features like biometric sign-in and notifications.",
+  ],
+  [
+    "AI automation",
+    "ai-automation",
+    "Give agents access to approved data and tools so they can route tickets, prepare documents and flag decisions for human review.",
+  ],
+  [
+    "Digital marketing",
+    "digital-marketing",
+    "Connect search, paid campaigns and landing pages to your sales data so you can see which channels bring in customers.",
+  ],
+  [
+    "SaaS development",
+    "saas-development",
+    "Take a subscription product from prototype to launch with separate customer workspaces, usage tracking and billing.",
+  ],
+  [
+    "Cloud & DevOps",
+    "cloud-devops",
+    "Automate releases, monitor performance and plan for recovery across cloud infrastructure on AWS, Cloudflare and Vercel.",
+  ],
+  [
+    "Brand identity",
+    "brand-identity",
+    "Build a visual identity that carries through from the logo and typography to the components in your product.",
+  ],
+  [
+    "Content & video",
+    "content-creation",
+    "Show people how your product works with launch films, short social videos and motion graphics.",
+  ],
+  [
+    "PR management",
+    "pr-management",
+    "Plan product announcements, prepare press materials and connect your team with relevant publications.",
+  ],
+  [
+    "WhatsApp AI agents",
+    "whatsapp-ai-agents",
+    "Help customers check orders, book appointments and get support in English, Urdu or Arabic, with a handoff to your team.",
+  ],
+].map(([title, slug, body], i) => ({
+  title,
+  slug,
+  body,
+  num: String(i + 1).padStart(3, "0"),
+}));
+export const projects = [
+  [
+    "ApexPay Global Financial Gateway",
+    "Apex Financial Corp",
+    "London & New York",
+    "Web engineering",
+    "We built a cross-border payment gateway for financial institutions. A network of Go services processes payments close to customers and records transactions in PostgreSQL.",
+    "$42M+ daily volume",
+    "Next.js · TypeScript · Go · PostgreSQL",
+    "2025",
+  ],
+  [
+    "Aura Haute Living Mobile App",
+    "Aura Maison",
+    "Milan & Dubai",
+    "Mobile apps",
+    "Shoppers can rotate products in 3D, explore a collection and check out with biometrics. The mobile storefront connects directly to Aura’s Shopify Plus catalog.",
+    "54.8% higher mobile conversion",
+    "React Native · Expo · SwiftUI · Shopify Plus",
+    "2025",
+  ],
+  [
+    "OmniFlow Autonomous Dispatch Swarm",
+    "Vanguard Logistics",
+    "Chicago & Rotterdam",
+    "AI automation",
+    "Dispatch agents weigh traffic, weather, fuel costs and remaining driver hours to assign freight routes as conditions change.",
+    "88.4% of dispatches automated",
+    "Python · FastAPI · LangGraph · GPT-4o",
+    "2025",
+  ],
+  [
+    "FlowMetrics B2B Intelligence Suite",
+    "FlowMetrics Inc",
+    "San Francisco",
+    "SaaS",
+    "Product teams can investigate events together on live dashboards. Each customer has a separate workspace, with usage metered for billing.",
+    "250M+ events per month",
+    "Next.js · PostgreSQL · ClickHouse · Stripe",
+    "2024",
+  ],
+  [
+    "Vespera Haute Horlogerie Digital Suite",
+    "Vespera Timepieces",
+    "Geneva & Tokyo",
+    "Brand & UI design",
+    "We brought a Swiss watchmaker’s mechanical movements to the web in interactive 3D. Collectors can explore each piece and request a private salon visit.",
+    "42% more salon inquiries",
+    "Figma · WebGL · Three.js · Next.js",
+    "2025",
+  ],
+  [
+    "Solace Cyber Security Defense Portal",
+    "Solace Cyber Defense",
+    "Austin & Washington, DC",
+    "Web & SaaS",
+    "A live dashboard brings threat signals and compliance scores together for security teams. A separate path guides prospective clients to a product demo.",
+    "84% more demo bookings",
+    "Next.js · TypeScript · Tailwind CSS · D3.js",
+    "2024",
+  ],
+].map(([title, client, location, category, body, result, stack, year], i) => ({
+  title,
+  client,
+  location,
+  category,
+  body,
+  result,
+  stack,
+  year,
+  img: "/images/project-" + i + ".webp",
+}));
+export const studio = "https://ozynesolutions.com";
+export const whatsapp =
+  "https://wa.me/923198491566?text=Hello%20Ozyne%20Solutions%2C%20I%20would%20like%20to%20discuss%20a%20project.";
