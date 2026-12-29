@@ -33,16 +33,16 @@ export function SplitButton({
 
   const variantClasses =
     variant === "dark"
-      ? "[&:hover_[data-connector]]:text-black-deep [&:hover_[data-text]]:bg-black-deep *:data-connector:text-black *:data-text:bg-black *:data-text:text-white"
+      ? "[&:hover_[data-connector]]:text-white [&:hover_[data-text]]:bg-white *:data-connector:text-accent *:data-text:bg-accent *:data-text:text-black-deep"
       : variant === "light"
-        ? "[&:hover_[data-connector]]:text-white [&:hover_[data-text]]:bg-white *:data-connector:text-off-white *:data-text:bg-off-white *:data-text:text-black"
+        ? "[&:hover_[data-connector]]:text-white/30 [&:hover_[data-text]]:bg-white/30 *:data-connector:text-white/15 *:data-text:bg-white/15 *:data-text:text-white"
         : "[&:hover_[data-connector]]:text-white/25 [&:hover_[data-text]]:bg-white/25 *:data-connector:text-white/15 *:data-text:bg-white/15 *:data-text:text-white";
 
   const sizeClasses = isSm
     ? "text-caption-10 *:data-text:rounded-4 *:data-text:h-30 *:data-text:px-10"
     : "text-body-10 *:data-text:rounded-8 *:data-text:h-48 *:data-text:px-20 lg:*:data-text:px-24";
 
-  const sharedClasses = `relative inline-flex w-fit min-w-0 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap font-mono uppercase *:data-text:inline-flex *:data-text:items-center *:data-connector:transition-colors *:data-text:transition-colors [--odometer-progress:0] motion-safe:hover:[--odometer-progress:1] disabled:pointer-events-none disabled:opacity-50 disabled:grayscale ${sizeClasses} ${variantClasses} ${className}`;
+  const sharedClasses = `relative inline-flex w-fit min-w-0 shrink-0 cursor-pointer items-center justify-center whitespace-nowrap font-sans font-semibold *:data-text:inline-flex *:data-text:items-center *:data-connector:transition-colors *:data-text:transition-colors [--odometer-progress:0] motion-safe:hover:[--odometer-progress:1] disabled:pointer-events-none disabled:opacity-50 disabled:grayscale ${sizeClasses} ${variantClasses} ${className}`;
 
   const content = (
     <>

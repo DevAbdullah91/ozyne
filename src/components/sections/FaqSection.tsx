@@ -72,7 +72,7 @@ export function FaqSection() {
     <div
       id="faq"
       data-page-builder-section="faqSection"
-      className="seam-room relative isolate bg-black px-16 py-72 text-white lg:px-80 lg:py-120"
+      className="seam-room relative isolate bg-off-white px-16 py-72 text-ink lg:px-80 lg:py-112"
     >
       <div className="mx-auto max-w-1440 grid grid-cols-1 gap-48 lg:grid-cols-12">
         {/* Sticky Left Column */}
@@ -102,20 +102,20 @@ export function FaqSection() {
                   aria-expanded={isOpen}
                   className="flex w-full items-start justify-between gap-16 text-left cursor-pointer group"
                 >
-                  <div className="flex flex-wrap items-baseline gap-8">
-                    <span className="font-mono text-caption-10 uppercase text-accent">
-                      Q. {num} /
+                  <div className="flex flex-wrap items-baseline gap-12">
+                    <span className="font-sans text-caption-20 font-bold text-accent tabular-nums">
+                      {num}
                     </span>
-                    <span className="text-body-20 font-medium text-white group-hover:text-accent transition-colors">
+                    <span className="text-body-20 font-semibold text-ink group-hover:text-accent transition-colors">
                       {item.q}
                     </span>
                   </div>
-                  <span className="font-mono text-body-20 text-white/60 shrink-0">
+                  <span className="font-sans text-body-20 font-semibold text-ink/80 shrink-0">
                     {isOpen ? "−" : "+"}
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="mt-16 flex flex-col gap-12 pr-24 text-body-10 text-ghost-grey/80 leading-relaxed">
+                  <div className="mt-16 flex flex-col gap-14 pr-16 lg:pr-24 text-body-10 text-ghost-grey leading-relaxed">
                     {item.a.map((para, pIdx) => (
                       <p key={pIdx}>{para}</p>
                     ))}

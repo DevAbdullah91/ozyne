@@ -1,11 +1,12 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useRef } from "react";
 
 export function TornSeam({
   seed = 1,
   below = false,
-  topColor = "#09201b",
+  topColor = "#ffffff",
+  bottomColor,
 }: {
   seed?: number;
   below?: boolean;
@@ -22,14 +23,20 @@ export function TornSeam({
       if (el.width === w && el.height === h) return;
       el.width = w;
       el.height = h;
-      const light = topColor === "#09201b";
-      const paper = "#09201b",
-        ink = "#040e0c";
+
+      const toWhite = bottomColor === "#ffffff";
+      const fromWhite = topColor === "#ffffff" && !!bottomColor && bottomColor !== "#ffffff";
+      const light = topColor === "#ffffff" && !fromWhite;
+
+      // Top fill vs Bottom fill across the jagged edge
+      const topFill = fromWhite ? "#ffffff" : toWhite ? topColor : "#06130f";
+      const botFill = toWhite ? "#ffffff" : fromWhite ? bottomColor! : "#0c2620";
+
       const text =
         "OZYNE SOLUTIONS   VAULT ERP   DESIGN   AI AUTOMATION   WEB   MOBILE   CLOUD   ";
       let n = seed;
       const rand = () => (n = (n * 16807) % 2147483647) / 2147483647;
-      ctx.font = "bold 9px monospace";
+      ctx.font = "600 9px system-ui, sans-serif";
       for (let x = 0; x < w; x += 8) {
         const edge =
           0.49 +
@@ -37,19 +44,46 @@ export function TornSeam({
           0.034 * Math.cos(x / 22) +
           0.04 * rand();
         for (let y = 0; y < h; y += 14) {
-          const d = (y / h - edge) * (light ? 1 : -1);
-          const dark = d + (rand() - 0.5) * 0.108 > 0;
-          if (!dark || d < 0.06) {
-            ctx.fillStyle = dark ? ink : paper;
-            ctx.fillRect(x, y, 8, 14);
-          }
-          if (rand() < 0.93 - Math.abs(d) * 3.7) {
-            ctx.fillStyle = dark ? "#35c69b" : "#6ed5af";
-            ctx.fillText(
-              text[(x / 8 + 7 * y + seed) % text.length],
-              x + 1,
-              y + 10,
-            );
+          if (toWhite || fromWhite) {
+            const d = y / h - edge;
+            const isBottom = d + (rand() - 0.5) * 0.108 > 0;
+            // Only paint the color extending into the neighbor so underlying content isn't covered unnecessarily
+            if (toWhite) {
+              if (isBottom || d > -0.06) {
+                ctx.fillStyle = isBottom ? botFill : topFill;
+                ctx.fillRect(x, y, 8, 14);
+              }
+            } else {
+              // fromWhite: canvas sits below #studio (`top: -1px`), overlapping into dark ShowcaseSection
+              if (!isBottom || d < 0.06) {
+                ctx.fillStyle = isBottom ? botFill : topFill;
+                ctx.fillRect(x, y, 8, 14);
+              }
+            }
+            if (rand() < 0.93 - Math.abs(d) * 3.7) {
+              const onWhite = (toWhite && isBottom) || (fromWhite && !isBottom);
+              ctx.fillStyle = onWhite ? "#0d8a63" : "#2fae88";
+              ctx.fillText(
+                text[(x / 8 + 7 * y + seed) % text.length],
+                x + 1,
+                y + 10,
+              );
+            }
+          } else {
+            const d = (y / h - edge) * (light ? 1 : -1);
+            const dark = d + (rand() - 0.5) * 0.108 > 0;
+            if (!dark || d < 0.06) {
+              ctx.fillStyle = dark ? botFill : topFill;
+              ctx.fillRect(x, y, 8, 14);
+            }
+            if (rand() < 0.93 - Math.abs(d) * 3.7) {
+              ctx.fillStyle = dark ? "#2fae88" : "#1d7a60";
+              ctx.fillText(
+                text[(x / 8 + 7 * y + seed) % text.length],
+                x + 1,
+                y + 10,
+              );
+            }
           }
         }
       }
@@ -67,7 +101,7 @@ export function TornSeam({
       visibility.disconnect();
       observer.disconnect();
     };
-  }, [seed, topColor]);
+  }, [seed, topColor, bottomColor]);
   return (
     <div
       aria-hidden
@@ -82,7 +116,7 @@ export function TornSeam({
           height: "calc(var(--seam) + 2px)",
           top: below
             ? "-1px"
-            : topColor === "#09201b"
+            : topColor === "#ffffff"
               ? "-1px"
               : "calc(-1 * var(--seam))",
         }}

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { SplitButton } from "../ui/SplitButton";
 import { OdometerText } from "../ui/OdometerText";
+import { BrandLogo } from "../ui/BrandLogo";
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
@@ -139,9 +140,12 @@ export function HeroSection() {
     <div className="dive-track" data-page-builder-section="mainHeroSection">
       <div className="hero-stage">
         <div className="hero-copy">
-          <p className="text-caption-20 font-mono uppercase">
-            Ozyne Solutions / Karachi, Pakistan
-          </p>
+          <div className="inline-flex items-center gap-10">
+            <BrandLogo variant="mark" className="size-22" />
+            <p className="text-caption-20 font-sans font-semibold text-accent">
+              Ozyne Solutions · Karachi, Pakistan
+            </p>
+          </div>
           <h1 className="text-headline-20 font-medium mt-20">
             Digital platforms
             <br />
@@ -160,7 +164,7 @@ export function HeroSection() {
               accentDot
             />
             <a
-              className="work-link inline-flex items-center rounded-8 px-20 lg:px-24 font-mono uppercase text-body-10 h-48 hover:[--odometer-progress:1]"
+              className="work-link inline-flex items-center rounded-8 px-20 lg:px-24 font-sans font-semibold text-body-10 h-48 hover:[--odometer-progress:1]"
               href="#portfolio"
             >
               <OdometerText text="Our work" />

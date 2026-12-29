@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { BrandLogo } from "../ui/BrandLogo";
 import { SplitButton } from "../ui/SplitButton";
 import { studio, whatsapp } from "../studio";
 export function PricingSection() {
@@ -24,7 +25,7 @@ export function PricingSection() {
     <div
       id="contact"
       data-page-builder-section="pricingSection"
-      className="bg-off-white px-16 py-72 text-black lg:px-80 lg:py-120"
+      className="bg-off-white px-16 py-72 text-ink lg:px-80 lg:py-112"
     >
       <div className="mx-auto max-w-1440 flex flex-col gap-48 lg:gap-64">
         <div className="flex flex-col gap-24 lg:flex-row lg:items-end lg:justify-between">
@@ -34,17 +35,20 @@ export function PricingSection() {
             <span className="brand-gradient">strategy call.</span>
           </h2>
           <a
-            className="font-mono text-caption-20 hover:underline"
+            className="font-sans font-medium text-body-10 text-accent hover:underline"
             href="mailto:contact@ozynesolutions.com"
           >
-            contact@ozynesolutions.com ↗
+            contact@ozynesolutions.com
           </a>
         </div>
         <div className="ticket">
-          <div className="rounded-4 grid grid-cols-1 lg:grid-cols-12 bg-black text-white ring-1 ring-white/10">
+          <div className="rounded-4 grid grid-cols-1 lg:grid-cols-12 bg-off-white text-ink ring-1 ring-white/10">
             <div className="lg:col-span-7 flex flex-col justify-between gap-32 p-24 lg:p-48 border-b lg:border-b-0 lg:border-r border-white/10">
-              <div className="flex items-center justify-between font-mono text-caption-10 uppercase text-ghost-grey">
-                <span>Ozyne Solutions</span>
+              <div className="flex items-center justify-between font-sans text-caption-20 font-semibold text-ghost-grey">
+                <span className="inline-flex items-center gap-10">
+                  <BrandLogo variant="mark" className="size-24" />
+                  <span>Ozyne Solutions</span>
+                </span>
                 <span className="text-accent">Karachi · PK</span>
               </div>
               <div className="price font-medium tracking-tighter">
@@ -58,7 +62,7 @@ export function PricingSection() {
                 ))}
                 <span aria-hidden>+</span>
               </div>
-              <p className="font-mono text-caption-20 uppercase text-ghost-grey">
+              <p className="font-sans text-body-10 font-medium text-ghost-grey">
                 Projects delivered across 18 countries
               </p>
             </div>
@@ -70,27 +74,27 @@ export function PricingSection() {
                     key={feat}
                     className="flex items-baseline gap-16 border-b border-white/10 pb-12 text-body-10"
                   >
-                    <span className="font-mono text-caption-10 text-accent tabular-nums">
+                    <span className="font-sans text-caption-20 font-bold text-accent tabular-nums">
                       0{idx + 1}
                     </span>
-                    <span className="text-white">{feat}</span>
+                    <span className="text-ink">{feat}</span>
                   </li>
                 ))}
               </ul>
 
               <div className="flex flex-col gap-16">
                 <div className="flex flex-wrap items-center justify-between gap-12">
-                  <span className="font-mono text-caption-10 uppercase text-ghost-grey/65">
+                  <span className="font-sans text-caption-20 font-medium text-ghost-grey/80">
                     Channel
                   </span>
-                  <div className="flex items-center gap-4 rounded-8 bg-white/10 p-4 font-mono text-caption-10 uppercase">
+                  <div className="flex items-center gap-4 rounded-8 bg-black/25 p-4 font-sans text-caption-10 font-semibold">
                     <button
                       type="button"
                       onClick={() => setEdition("call")}
                       className={`rounded-4 px-12 py-6 transition-colors cursor-pointer ${
                         edition === "call"
-                          ? "bg-off-white text-black"
-                          : "text-white/65 hover:text-white"
+                          ? "bg-off-white text-ink"
+                          : "text-ink/65 hover:text-ink"
                       }`}
                     >
                       Call
@@ -100,8 +104,8 @@ export function PricingSection() {
                       onClick={() => setEdition("chat")}
                       className={`rounded-4 px-12 py-6 transition-colors cursor-pointer ${
                         edition === "chat"
-                          ? "bg-off-white text-black"
-                          : "text-white/65 hover:text-white"
+                          ? "bg-off-white text-ink"
+                          : "text-ink/65 hover:text-ink"
                       }`}
                     >
                       WhatsApp
@@ -112,7 +116,7 @@ export function PricingSection() {
                 <SplitButton
                   left={edition === "call" ? "Book" : "Start"}
                   right={edition === "call" ? "a call" : "chat"}
-                  href={edition === "call" ? studio + "/contact" : whatsapp}
+                  href={edition === "call" ? "/contact" : whatsapp}
                   variant="light"
                   size="md"
                   accentDot

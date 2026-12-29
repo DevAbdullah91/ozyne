@@ -1,374 +1,621 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { BrandLogo } from "../ui/BrandLogo";
 
-import { services, projects } from "../studio";
-function directory(edition: "services" | "work") {
-  const items =
-    edition === "services"
-      ? services.map((s) => ({
-          path: s.slug + ".md",
-          name: s.slug + ".md",
-          folder: "",
-          code: [
-            "# " + s.title,
-            "",
-            s.body,
-            "",
-            "## More information",
-            "https://ozynesolutions.com/services/" + s.slug,
-            "",
-            "## Talk to the team",
-            "contact@ozynesolutions.com",
-          ].join("\n"),
-        }))
-      : projects.map((p) => ({
-          path: p.title.split(" ")[0] + ".md",
-          name: p.title.split(" ")[0] + ".md",
-          folder: "",
-          code: [
-            "# " + p.title,
-            "",
-            p.client + " / " + p.location,
-            p.year + " / " + p.category,
-            "",
-            p.body,
-            "",
-            "## Technology",
-            p.stack,
-            "",
-            "## Outcome",
-            p.result,
-          ].join("\n"),
-        }));
-  return [
-    {
-      path: "README.md",
-      name: "README.md",
-      folder: "",
-      code: [
-        "# Ozyne Solutions / " +
-          (edition === "services" ? "Services" : "Portfolio"),
-        "",
-        "Karachi, Pakistan  ·  US  /  UK  /  UAE",
-        "",
-        "Open a file to read the brief or use Ctrl K to search.",
-        "",
-        ...items.map((i) => "- " + i.name),
-        "",
-        "contact@ozynesolutions.com",
-      ].join("\n"),
-    },
-    ...items,
-  ];
+interface PillarSlide {
+  num: string;
+  pill: string;
+  titleWhite: string;
+  titleAccent: string;
+  identitySub: string;
+  identityTitle: string;
+  codeSymbol: string;
+  codeLabel: string;
+  orbitTitle: string;
+  orbitSub: string;
+  sigWhite: string;
+  sigAccent: string;
+  footerLeft: string;
+  footerRight: string;
+  coinTop: string;
+  coinRight: string;
+  coinBottom: string;
 }
-export function IdeSection() {
-  const [edition, setEdition] = useState<"services" | "work">("services");
-  const files = directory(edition);
-  const [terminal, setTerminal] = useState(true);
-  const [output, setOutput] = useState(
-    "Try ls, tree, cat README.md or contact",
-  );
-  const [activePath, setActivePath] = useState(files[0].path);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
-  const [paletteOpen, setPaletteOpen] = useState(false);
-  const [query, setQuery] = useState("");
 
-  const activeFile = files.find((f) => f.path === activePath) || files[0];
-  const lines = activeFile.code.split("\n");
+const PILLARS: PillarSlide[] = [
+  {
+    num: "001",
+    pill: "AI & ERP Ecosystem",
+    titleWhite: "Ozyne",
+    titleAccent: "Vault",
+    identityTitle: "Unified Core",
+    identitySub: "Ozyne Solutions",
+    codeSymbol: "OZN",
+    codeLabel: "Ozyne Studio",
+    orbitTitle: "In sync",
+    orbitSub: "AI + ERP System · 01",
+    sigWhite: "Ozyne",
+    sigAccent: "Vault.",
+    footerLeft: "OZN · Architecture Overview",
+    footerRight: "Enterprise Edition",
+    coinTop: "AI",
+    coinRight: "ERP",
+    coinBottom: "API",
+  },
+  {
+    num: "002",
+    pill: "Autonomous Agents",
+    titleWhite: "Agent",
+    titleAccent: "Swarm",
+    identityTitle: "24/7 AI Ops",
+    identitySub: "WhatsApp & Voice",
+    codeSymbol: "88%",
+    codeLabel: "Tasks Automated",
+    orbitTitle: "In orbit",
+    orbitSub: "Multi-Agent Mesh · 02",
+    sigWhite: "Smart",
+    sigAccent: "Agents.",
+    footerLeft: "AI · Autonomous Workflows",
+    footerRight: "Production Ready",
+    coinTop: "LLM",
+    coinRight: "RAG",
+    coinBottom: "BOT",
+  },
+  {
+    num: "003",
+    pill: "Web & Mobile Apps",
+    titleWhite: "Digital",
+    titleAccent: "Scale",
+    identityTitle: "Native Speed",
+    identitySub: "iOS · Android · Web",
+    codeSymbol: "150+",
+    codeLabel: "Shipped Products",
+    orbitTitle: "Global",
+    orbitSub: "Cloud Edge · 03",
+    sigWhite: "Built",
+    sigAccent: "Fast.",
+    footerLeft: "Web · Full-Stack Engineering",
+    footerRight: "18 Countries",
+    coinTop: "WEB",
+    coinRight: "APP",
+    coinBottom: "AWS",
+  },
+  {
+    num: "004",
+    pill: "Brand & Product UI",
+    titleWhite: "Design",
+    titleAccent: "Craft",
+    identityTitle: "Visual Identity",
+    identitySub: "Systems & Motion",
+    codeSymbol: "2 Wk",
+    codeLabel: "Sprint Releases",
+    orbitTitle: "Refined",
+    orbitSub: "Design System · 04",
+    sigWhite: "Pure",
+    sigAccent: "Craft.",
+    footerLeft: "UI · Brand & Interface",
+    footerRight: "Studio Edition",
+    coinTop: "FIG",
+    coinRight: "3D",
+    coinBottom: "UX",
+  },
+];
+
+export function IdeSection() {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const shell = document.getElementById("studio")!;
-    const resize = () => {
-      const y = -shell.getBoundingClientRect().top;
-      const amount = Math.min(
-        1,
-        Math.max(
-          0,
-          Math.min(y, shell.offsetHeight - innerHeight - y) /
-            (innerHeight * 0.25),
-        ),
-      );
-      shell.style.setProperty(
-        "--inset",
-        (1 - amount) * Math.min(80, innerWidth * 0.06) + "px",
-      );
-    };
-    resize();
-    window.addEventListener("scroll", resize, { passive: true });
-    window.addEventListener("resize", resize);
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (
-        !document.querySelector("#studio")?.matches(":focus-within") &&
-        !document.body.hasAttribute("data-editor")
-      )
-        return;
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setPaletteOpen((v) => !v);
-      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "j") {
-        e.preventDefault();
-        setTerminal((v) => !v);
-      } else if (e.key === "Escape") {
-        setPaletteOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("scroll", resize);
-      window.removeEventListener("resize", resize);
-    };
-  }, []);
+    if (paused) return;
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % PILLARS.length);
+    }, 5200);
+    return () => clearInterval(timer);
+  }, [paused]);
 
-  const handleEditionSwitch = (nextEd: "services" | "work") => {
-    setEdition(nextEd);
-    setActivePath("README.md");
-  };
+  const slide = PILLARS[active];
 
   return (
-    <div
+    <section
       id="studio"
       data-page-builder-section="ideSection"
-      className="bg-off-white px-16 py-72 text-black lg:px-80 lg:py-120"
+      aria-label="Ozyne Studio Ecosystem"
+      className="relative z-2 px-16 py-72 sm:px-32 lg:px-80 lg:py-112"
+      style={{ backgroundColor: "#ffffff", color: "#06130f" }}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
     >
-      <div className="editor" data-terminal={terminal}>
-        {/* Top Controls */}
-        <div className="flex flex-col gap-16 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-8 rounded-8 bg-black/5 p-4 w-fit font-mono text-caption-10 uppercase">
-            <button
-              type="button"
-              onClick={() => handleEditionSwitch("services")}
-              className={`rounded-4 px-12 py-6 transition-colors cursor-pointer ${
-                edition === "services"
-                  ? "bg-black text-white"
-                  : "text-dark-grey hover:text-black"
-              }`}
-            >
-              Services
-            </button>
-            <button
-              type="button"
-              onClick={() => handleEditionSwitch("work")}
-              className={`rounded-4 px-12 py-6 transition-colors cursor-pointer ${
-                edition === "work"
-                  ? "bg-black text-white"
-                  : "text-dark-grey hover:text-black"
-              }`}
-            >
-              Projects
-            </button>
+      <div className="mx-auto max-w-1440 flex flex-col gap-32">
+        <div className="flex flex-col gap-12 max-w-760">
+          <span className="font-sans text-[13px] font-semibold uppercase tracking-[0.06em] text-[#087b55]">
+            Studio Ecosystem
+          </span>
+          <h2 className="font-display text-headline-10 font-semibold text-[#06130f]">
+            Inside Ozyne Studio.
+          </h2>
+        </div>
+        {/* Top Editorial Header Bar on Crisp White Background */}
+        <div className="flex flex-wrap items-center justify-between gap-16 border-b border-[#06130f]/12 pb-20">
+          <div className="flex items-center gap-12">
+            <span className="flex size-40 items-center justify-center rounded-10 bg-[#071f19] p-6 shadow-[0_6px_18px_rgba(6,19,15,0.16)]">
+              <BrandLogo variant="mark" className="size-full" />
+            </span>
+            <span className="font-display text-[23px] sm:text-[25px] font-bold tracking-tight text-[#06130f]">
+              Ozyne Studio
+            </span>
           </div>
 
-          <h2 className="text-body-20 font-medium text-black">Ozyne studio</h2>
+          <div className="flex items-center gap-16">
+            {/* Interactive Pillar Pills on White */}
+            <div className="hidden md:flex items-center gap-6 rounded-full border border-[#06130f]/12 bg-[#f2f8f5] p-5">
+              {PILLARS.map((p, idx) => (
+                <button
+                  key={p.num}
+                  type="button"
+                  onClick={() => setActive(idx)}
+                  className={`rounded-full px-16 py-8 font-sans text-[14px] font-semibold transition-all cursor-pointer ${
+                    idx === active
+                      ? "bg-[#071f19] text-[#5dffc0] shadow-sm"
+                      : "text-[#2c473e] hover:text-[#06130f]"
+                  }`}
+                >
+                  {p.titleWhite} {p.titleAccent}
+                </button>
+              ))}
+            </div>
 
-          <div className="hidden sm:flex items-center gap-12 font-mono text-caption-10 text-dark-grey">
-            <button
-              type="button"
-              onClick={() => setTerminal((v) => !v)}
-              className="flex items-center gap-4 rounded-4 border border-black/15 px-8 py-4 hover:border-black/40 cursor-pointer"
-            >
-              <kbd className="font-mono">Ctrl</kbd>
-              <kbd className="font-mono">J</kbd>
-            </button>
-            <button
-              type="button"
-              onClick={() => setPaletteOpen(true)}
-              className="flex items-center gap-4 rounded-4 border border-black/15 px-8 py-4 hover:border-black/40 cursor-pointer"
-            >
-              <kbd className="font-mono">Ctrl</kbd>
-              <kbd className="font-mono">K</kbd>
-            </button>
+            <span className="font-sans text-[15px] font-medium text-[#2c473e]">
+              Digital Architecture &nbsp;·&nbsp;{" "}
+              <strong className="text-[#087b55] font-bold">{slide.num}</strong>
+            </span>
           </div>
         </div>
 
-        {/* IDE Window */}
-        <div
-          className="rounded-8 bg-black-deep p-6 lg:p-8 shadow-2xl"
-          style={{
-            backgroundImage:
-              "repeating-conic-gradient(rgba(255,255,255,0.22) 0% 25%, transparent 0% 50%)",
-            backgroundSize: "4px 4px",
-          }}
-        >
-          <div className="rounded-4 overflow-hidden bg-[#141414] text-white ring-1 ring-white/10">
-            {/* Title Bar */}
-            <div className="flex h-40 items-center justify-between border-b border-white/10 px-16 font-mono text-caption-10 text-white/60">
-              <div className="flex items-center gap-8">
-                <button
-                  className="cursor-pointer"
-                  aria-label="Toggle files"
-                  onClick={() => setSidebarOpen(!sidebarOpen)}
-                >
-                  ☰
-                </button>
-                <span className="size-8 rounded-full bg-white/20" />
-                <span className="size-8 rounded-full bg-white/20" />
-                <span className="ml-8 text-white/80">
-                  ozyne-
-                  {edition === "services" ? "services" : "work"}
-                </span>
-              </div>
-              <span className="text-white/40">{activeFile.path}</span>
+        {/* 5-Card Bento Grid on Crisp White Canvas */}
+        <div className="grid grid-cols-1 gap-20 lg:grid-cols-12 lg:grid-rows-[minmax(340px,auto)_minmax(240px,auto)]">
+          {/* CARD 01 (Top-Left): Soft Mint-Tinted Light Card with Concentric Emblem Badge */}
+          <div className="lg:col-span-3 rounded-[24px] border border-[#06130f]/10 bg-[#f2f8f5] p-24 sm:p-28 text-[#071a14] flex flex-col justify-between gap-20 shadow-[0_14px_38px_rgba(6,19,15,0.06)] transition-transform duration-300 hover:-translate-y-1">
+            <div className="font-sans text-[14px] font-semibold text-[#2c473e]">
+              01 &nbsp;·&nbsp; Studio Identity
             </div>
 
-            {/* Body */}
-            <div className="editor-body grid grid-cols-1 lg:grid-cols-12">
-              {sidebarOpen && (
-                <aside className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-white/10 bg-[#111111] p-12 font-mono text-caption-10">
-                  <div className="mb-12 flex items-center justify-between px-8 text-white/40 uppercase">
-                    <span>Files</span>
-                    <span>{files.length}</span>
+            {/* Concentric Rings + Dark Core Circle with Official Ozyne Mark */}
+            <div className="my-auto flex items-center justify-center py-8">
+              <div className="relative flex size-[176px] items-center justify-center rounded-full border border-[#071a14]/15 bg-white/70">
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 size-5 rounded-full bg-[#071a14]/70" />
+                <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 size-5 rounded-full bg-[#071a14]/70" />
+                <div className="flex size-[154px] items-center justify-center rounded-full border border-[#071a14]/20">
+                  <div className="flex size-[122px] items-center justify-center rounded-full bg-[#071f19] p-22 shadow-md">
+                    <BrandLogo
+                      variant="mark"
+                      className="size-full drop-shadow-[0_0_16px_rgba(93,255,192,0.35)]"
+                    />
                   </div>
-                  <ul className="flex flex-col gap-2">
-                    {files.map((f) => {
-                      const isActive = f.path === activeFile.path;
-                      return (
-                        <li key={f.path}>
-                          <button
-                            type="button"
-                            onClick={() => setActivePath(f.path)}
-                            className={`w-full text-left rounded-4 px-8 py-6 transition-colors truncate cursor-pointer ${
-                              isActive
-                                ? "bg-white/10 text-white"
-                                : "text-white/55 hover:bg-white/5 hover:text-white/90"
-                            }`}
-                          >
-                            {f.folder ? (
-                              <span className="text-white/35">{f.folder}/</span>
-                            ) : null}
-                            {f.name}
-                          </button>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </aside>
-              )}
-
-              {/* Code Viewer */}
-              <div
-                className={`${
-                  sidebarOpen ? "lg:col-span-9" : "lg:col-span-12"
-                } overflow-auto bg-[#141414] p-16 font-mono text-caption-10 leading-relaxed`}
-              >
-                <pre className="m-0">
-                  <code>
-                    {lines.map((line, idx) => (
-                      <div
-                        key={idx}
-                        className="flex gap-16 hover:bg-white/[0.03] px-4"
-                      >
-                        <span className="w-28 shrink-0 select-none text-right text-white/25 tabular-nums">
-                          {idx + 1}
-                        </span>
-                        <span className="whitespace-pre-wrap break-words text-ghost-grey">
-                          {line.startsWith("https://") ? (
-                            <a className="text-accent underline" href={line}>
-                              {line}
-                            </a>
-                          ) : (
-                            line || " "
-                          )}
-                        </span>
-                      </div>
-                    ))}
-                  </code>
-                </pre>
+                </div>
               </div>
             </div>
-            {terminal && (
-              <form
-                className="terminal"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const input = e.currentTarget.elements.namedItem(
-                    "command",
-                  ) as HTMLInputElement;
-                  const cmd = input.value.trim();
-                  const file = files.find((f) => cmd === "cat " + f.path);
-                  if (file) setActivePath(file.path);
-                  if (cmd === "contact") location.hash = "contact";
-                  setOutput(
-                    file
-                      ? "Opened " + file.path
-                      : ["ls", "tree"].includes(cmd)
-                        ? files.map((f) => f.path).join("   ")
-                        : cmd === "clear"
-                          ? ""
-                          : "Try ls, tree, cat README.md or contact",
-                  );
-                  input.value = "";
-                }}
-              >
-                <button type="button" onClick={() => setTerminal(false)}>
-                  TERMINAL ×
-                </button>
-                <p>
-                  ~/ozyne-{edition} &gt; <a href="#contact">contact</a> · Free
-                  strategy call
-                </p>
-                <output>{output}</output>
-                <label>
-                  {" "}
-                  &gt;{" "}
-                  <input
-                    name="command"
-                    aria-label="Terminal command"
-                    autoComplete="off"
-                  />
-                </label>
-              </form>
-            )}
-            <button className="status" onClick={() => setTerminal(!terminal)}>
-              ⑂ MAIN · {activeFile.path} / Toggle terminal
-            </button>
+
+            <div className="border-t border-[#071a14]/12 pt-16 flex flex-col gap-4">
+              <h3 className="font-display text-[22px] font-bold leading-tight text-[#061510]">
+                {slide.identityTitle}
+              </h3>
+              <p className="font-sans text-[14px] font-semibold text-[#087b55]">
+                {slide.identitySub}
+              </p>
+            </div>
           </div>
+
+          {/* CENTER HERO CARD (Spans 2 Rows): Rich Deep Emerald Anchor Card + 3D Halftone Sphere & Floating Medallions */}
+          <div
+            className="lg:col-span-6 lg:row-span-2 relative overflow-hidden rounded-[26px] border border-[#06130f]/10 p-28 sm:p-40 flex flex-col justify-between gap-28 shadow-[0_24px_60px_rgba(6,19,15,0.18)]"
+            style={{
+              background:
+                "radial-gradient(circle at 55% 60%, rgba(45, 168, 124, 0.34) 0%, rgba(13, 44, 34, 0.94) 54%, #071b15 100%)",
+            }}
+          >
+            {/* Top Tag Pill + Giant 2-Line Display Headline */}
+            <div className="relative z-10 flex flex-col items-start gap-20">
+              <span className="inline-flex items-center gap-8 rounded-full bg-[#5dffc0] px-16 py-7 font-sans text-[13.5px] font-bold text-[#051712] shadow-[0_6px_20px_rgba(93,255,192,0.28)]">
+                <span className="size-6 rounded-full bg-[#051712]" />
+                {slide.pill}
+              </span>
+
+              <h2 className="font-display text-[52px] sm:text-[68px] xl:text-[78px] font-bold leading-[0.96] tracking-[-0.035em]">
+                <span className="block text-white">{slide.titleWhite}</span>
+                <span className="block text-[#5dffc0]">{slide.titleAccent}</span>
+              </h2>
+            </div>
+
+            {/* 3D Textured Emerald Sphere + Floating Metallic Medallions SVG Illustration */}
+            <div className="relative z-10 my-auto flex items-center justify-center py-8">
+              <div className="relative w-full max-w-[400px] aspect-[1.08/1] flex items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute size-[270px] sm:size-[310px] rounded-full bg-[#5dffc0]/22 blur-3xl"
+                />
+
+                <svg
+                  viewBox="0 0 420 380"
+                  fill="none"
+                  aria-hidden="true"
+                  className="w-full h-full drop-shadow-[0_28px_45px_rgba(0,0,0,0.55)]"
+                >
+                  <defs>
+                    <radialGradient
+                      id="ozyneSphereGrad"
+                      cx="38%"
+                      cy="32%"
+                      r="68%"
+                    >
+                      <stop offset="0%" stopColor="#b8ffe0" />
+                      <stop offset="32%" stopColor="#5dffc0" />
+                      <stop offset="68%" stopColor="#127856" />
+                      <stop offset="100%" stopColor="#05241a" />
+                    </radialGradient>
+
+                    <pattern
+                      id="sphereHalftone"
+                      width="8"
+                      height="8"
+                      patternUnits="userSpaceOnUse"
+                      patternTransform="rotate(22)"
+                    >
+                      <circle
+                        cx="3"
+                        cy="3"
+                        r="1.45"
+                        fill="#041b13"
+                        fillOpacity="0.28"
+                      />
+                    </pattern>
+
+                    <linearGradient
+                      id="coinFace"
+                      x1="0%"
+                      y1="0%"
+                      x2="100%"
+                      y2="100%"
+                    >
+                      <stop offset="0%" stopColor="#e9fbf3" />
+                      <stop offset="50%" stopColor="#9fd4be" />
+                      <stop offset="100%" stopColor="#4f8872" />
+                    </linearGradient>
+
+                    <linearGradient
+                      id="coinRim"
+                      x1="0%"
+                      y1="100%"
+                      x2="100%"
+                      y2="0%"
+                    >
+                      <stop offset="0%" stopColor="#265242" />
+                      <stop offset="100%" stopColor="#c5f5df" />
+                    </linearGradient>
+                  </defs>
+
+                  <circle
+                    cx="215"
+                    cy="205"
+                    r="132"
+                    fill="url(#ozyneSphereGrad)"
+                  />
+                  <circle
+                    cx="215"
+                    cy="205"
+                    r="132"
+                    fill="url(#sphereHalftone)"
+                  />
+                  <circle
+                    cx="215"
+                    cy="205"
+                    r="131"
+                    stroke="#b8ffe0"
+                    strokeOpacity="0.32"
+                    strokeWidth="1.5"
+                  />
+
+                  {/* Top-Left Tilted Edge Token Bar */}
+                  <g transform="translate(56, 98) rotate(-32)">
+                    <rect
+                      x="0"
+                      y="0"
+                      width="14"
+                      height="68"
+                      rx="6"
+                      fill="url(#coinRim)"
+                      stroke="#e9fbf3"
+                      strokeWidth="1"
+                    />
+                  </g>
+
+                  {/* Left Floating Medallion */}
+                  <g transform="translate(115, 146) rotate(-14)">
+                    <ellipse
+                      cx="4"
+                      cy="6"
+                      rx="46"
+                      ry="52"
+                      fill="#072219"
+                      fillOpacity="0.55"
+                    />
+                    <ellipse
+                      cx="0"
+                      cy="0"
+                      rx="45"
+                      ry="51"
+                      fill="url(#coinFace)"
+                      stroke="url(#coinRim)"
+                      strokeWidth="4"
+                    />
+                    <ellipse
+                      cx="0"
+                      cy="0"
+                      rx="34"
+                      ry="39"
+                      stroke="#184737"
+                      strokeOpacity="0.45"
+                      strokeWidth="1.5"
+                    />
+                    <ellipse
+                      cx="0"
+                      cy="0"
+                      rx="22"
+                      ry="10"
+                      stroke="#0d3829"
+                      strokeWidth="2"
+                    />
+                    <circle cx="0" cy="0" r="4.5" fill="#0d3829" />
+                    <text
+                      x="0"
+                      y="27"
+                      textAnchor="middle"
+                      fill="#082a1f"
+                      fontSize="10"
+                      fontWeight="700"
+                      fontFamily="sans-serif"
+                    >
+                      {slide.coinTop}
+                    </text>
+                  </g>
+
+                  {/* Bottom-Right Primary Floating Medallion */}
+                  <g transform="translate(274, 252) rotate(16)">
+                    <ellipse
+                      cx="5"
+                      cy="8"
+                      rx="52"
+                      ry="58"
+                      fill="#04150f"
+                      fillOpacity="0.6"
+                    />
+                    <ellipse
+                      cx="0"
+                      cy="0"
+                      rx="50"
+                      ry="56"
+                      fill="url(#coinFace)"
+                      stroke="url(#coinRim)"
+                      strokeWidth="4.5"
+                    />
+                    <ellipse
+                      cx="0"
+                      cy="0"
+                      rx="38"
+                      ry="43"
+                      stroke="#184737"
+                      strokeOpacity="0.4"
+                      strokeWidth="1.5"
+                    />
+                    <circle
+                      cx="0"
+                      cy="-3"
+                      r="18"
+                      stroke="#0b3b2b"
+                      strokeWidth="5.5"
+                    />
+                    <path
+                      d="M-12 7 C-2 6, 10 -1, 22 -16"
+                      stroke="#0b3b2b"
+                      strokeWidth="4"
+                      strokeLinecap="round"
+                    />
+                    <text
+                      x="0"
+                      y="33"
+                      textAnchor="middle"
+                      fill="#082a1f"
+                      fontSize="10.5"
+                      fontWeight="700"
+                      fontFamily="sans-serif"
+                    >
+                      {slide.coinRight}
+                    </text>
+                  </g>
+
+                  {/* Far Bottom-Right Tilted Edge Coin */}
+                  <g transform="translate(366, 286) rotate(28)">
+                    <ellipse
+                      cx="5"
+                      cy="4"
+                      rx="22"
+                      ry="48"
+                      fill="url(#coinRim)"
+                    />
+                    <ellipse
+                      cx="0"
+                      cy="0"
+                      rx="21"
+                      ry="47"
+                      fill="url(#coinFace)"
+                      stroke="#e9fbf3"
+                      strokeWidth="2"
+                    />
+                    <text
+                      x="0"
+                      y="4"
+                      textAnchor="middle"
+                      fill="#0b3b2b"
+                      fontSize="10"
+                      fontWeight="700"
+                      fontFamily="sans-serif"
+                    >
+                      {slide.coinBottom}
+                    </text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            {/* Bottom Caption Row inside Center Card */}
+            <div className="relative z-10 flex items-center justify-between font-sans text-[14.5px] font-semibold text-[#d5efe4]">
+              <span>Ozyne Solutions</span>
+              <span>
+                {slide.codeSymbol} &nbsp;·&nbsp; {slide.num}
+              </span>
+            </div>
+          </div>
+
+          {/* CARD 03 (Top-Right): Vibrant Mint Accent Card with Orbital Atom Blueprint Grid */}
+          <div className="lg:col-span-3 rounded-[24px] border border-[#087b55]/20 bg-[#5dffc0] p-24 sm:p-28 text-[#061812] flex flex-col justify-between gap-20 shadow-[0_16px_42px_rgba(13,138,99,0.16)] transition-transform duration-300 hover:-translate-y-1">
+            <div className="font-sans text-[14px] font-bold text-[#083024]">
+              03 &nbsp;·&nbsp; Connected Mesh
+            </div>
+
+            <div className="my-auto flex items-center justify-center py-4">
+              <svg
+                viewBox="0 0 220 200"
+                fill="none"
+                aria-hidden="true"
+                className="w-full max-w-[210px] h-auto"
+              >
+                <g stroke="#061812" strokeOpacity="0.16" strokeWidth="1">
+                  <rect x="16" y="12" width="188" height="176" />
+                  <line x1="63" y1="12" x2="63" y2="188" />
+                  <line x1="110" y1="12" x2="110" y2="188" />
+                  <line x1="157" y1="12" x2="157" y2="188" />
+                  <line x1="16" y1="56" x2="204" y2="56" />
+                  <line x1="16" y1="100" x2="204" y2="100" />
+                  <line x1="16" y1="144" x2="204" y2="144" />
+                  <circle cx="110" cy="100" r="76" />
+                </g>
+
+                <g stroke="#061812" strokeWidth="1.6">
+                  <ellipse
+                    cx="110"
+                    cy="100"
+                    rx="82"
+                    ry="30"
+                    transform="rotate(-12 110 100)"
+                  />
+                  <ellipse
+                    cx="110"
+                    cy="100"
+                    rx="82"
+                    ry="30"
+                    transform="rotate(48 110 100)"
+                  />
+                  <ellipse
+                    cx="110"
+                    cy="100"
+                    rx="82"
+                    ry="30"
+                    transform="rotate(108 110 100)"
+                  />
+                </g>
+
+                <circle cx="42" cy="94" r="4.5" fill="#061812" />
+                <circle cx="152" cy="154" r="4.5" fill="#061812" />
+                <circle cx="136" cy="36" r="3.5" fill="#061812" />
+
+                <circle cx="110" cy="100" r="14" fill="#061812" />
+                <circle cx="110" cy="100" r="5.5" fill="#5dffc0" />
+              </svg>
+            </div>
+
+            <div className="flex flex-col gap-4 pt-8">
+              <h3 className="font-display text-[28px] font-bold leading-none tracking-tight text-[#061812]">
+                {slide.orbitTitle}
+              </h3>
+              <p className="font-sans text-[14px] font-semibold text-[#0b3b2c]">
+                {slide.orbitSub}
+              </p>
+            </div>
+          </div>
+
+          {/* CARD 02 (Bottom-Left): Crisp Light Card with Bold Dark Emerald Metric & Status Pill */}
+          <div className="lg:col-span-3 rounded-[24px] border border-[#06130f]/12 bg-[#f8fbf9] p-24 sm:p-28 flex flex-col justify-between gap-24 shadow-[0_14px_38px_rgba(6,19,15,0.06)] transition-transform duration-300 hover:-translate-y-1">
+            <div className="font-sans text-[14px] font-semibold text-[#2c473e]">
+              02 &nbsp;·&nbsp; Studio Benchmark
+            </div>
+
+            <div className="font-display text-[54px] sm:text-[62px] font-bold leading-none tracking-[-0.03em] text-[#06130f]">
+              {slide.codeSymbol}
+            </div>
+
+            <div className="border-t border-[#06130f]/10 pt-16">
+              <a
+                href="#contact"
+                className="flex items-center gap-10 rounded-12 bg-[#071f19] px-16 py-12 font-sans text-[14px] font-semibold text-white shadow-sm transition-colors hover:bg-[#0c352a]"
+              >
+                <span className="size-9 rounded-full bg-[#5dffc0] shadow-[0_0_10px_#5dffc0]" />
+                <span>{slide.codeLabel}</span>
+              </a>
+            </div>
+          </div>
+
+          {/* CARD 04 (Bottom-Right): Crisp Light Signature Card + Interactive 4-Segment Switcher Bars */}
+          <div className="lg:col-span-3 rounded-[24px] border border-[#06130f]/12 bg-[#f8fbf9] p-24 sm:p-28 flex flex-col justify-between gap-24 shadow-[0_14px_38px_rgba(6,19,15,0.06)]">
+            <div className="font-sans text-[14px] font-semibold text-[#2c473e]">
+              04 &nbsp;·&nbsp; Brand Signature
+            </div>
+
+            <div className="font-display text-[38px] sm:text-[42px] font-bold leading-[1.02] tracking-[-0.03em]">
+              <span className="block text-[#06130f]">{slide.sigWhite}</span>
+              <span className="block text-[#087b55]">{slide.sigAccent}</span>
+            </div>
+
+            {/* 4 Segmented Pill Progress / Switcher Bars */}
+            <div
+              role="tablist"
+              aria-label="Switch studio showcase pillar"
+              className="grid grid-cols-4 gap-8 pt-8"
+            >
+              {PILLARS.map((p, idx) => {
+                const isCurrent = idx === active;
+                return (
+                  <button
+                    key={p.num}
+                    type="button"
+                    role="tab"
+                    aria-selected={isCurrent}
+                    aria-label={`Show ${p.titleWhite} ${p.titleAccent}`}
+                    onClick={() => setActive(idx)}
+                    className={`h-8 rounded-full transition-all cursor-pointer ${
+                      isCurrent
+                        ? "bg-[#087b55] shadow-[0_2px_10px_rgba(8,123,85,0.35)]"
+                        : idx === (active + 1) % PILLARS.length
+                          ? "bg-[#06130f] hover:bg-[#087b55]"
+                          : "bg-[#06130f]/16 hover:bg-[#06130f]/35"
+                    }`}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Metadata Strip on White */}
+        <div className="flex flex-wrap items-center justify-between gap-16 border-t border-[#06130f]/12 pt-20 font-sans text-[14.5px] font-medium text-[#355248]">
+          <span>{slide.footerLeft}</span>
+          <span>
+            Ozyne Solutions &nbsp;·&nbsp;{" "}
+            <strong className="font-semibold text-[#06130f]">
+              {slide.footerRight}
+            </strong>
+          </span>
         </div>
       </div>
-
-      {/* Ctrl+K Quick Open Modal */}
-      {paletteOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-start justify-center bg-black-deep/70 pt-120 px-16 backdrop-blur-xs"
-          onClick={() => setPaletteOpen(false)}
-        >
-          <div
-            className="w-full max-w-520 rounded-8 border border-white/15 bg-[#161616] p-12 text-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <input
-              type="text"
-              autoFocus
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search studio files..."
-              className="w-full rounded-4 border border-white/15 bg-black px-12 py-10 font-mono text-caption-10 text-white placeholder:text-white/40 focus:border-accent focus:outline-none"
-            />
-            <ul className="mt-8 flex max-h-280 flex-col gap-2 overflow-y-auto font-mono text-caption-10">
-              {files
-                .filter((f) =>
-                  f.path.toLowerCase().includes(query.toLowerCase()),
-                )
-                .map((f) => (
-                  <li key={f.path}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setActivePath(f.path);
-                        setPaletteOpen(false);
-                        setQuery("");
-                      }}
-                      className="w-full text-left rounded-4 px-10 py-8 text-white/80 hover:bg-white/10 hover:text-white cursor-pointer"
-                    >
-                      {f.path}
-                    </button>
-                  </li>
-                ))}
-            </ul>
-          </div>
-        </div>
-      )}
-    </div>
+    </section>
   );
 }

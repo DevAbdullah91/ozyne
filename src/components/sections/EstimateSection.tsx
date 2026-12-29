@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { BrandLogo } from "../ui/BrandLogo";
 
 const DAYS = [
   [
@@ -143,16 +144,20 @@ export function EstimateSection() {
               </i>
             ))}
           </div>
-          <p className="font-mono uppercase text-caption-20">
-            delivery phases{" "}
-            <small className="bg-black/5 px-6 rounded-2">Ozyne Solutions</small>
+          <p className="font-sans font-medium text-caption-20">
+            Delivery phases{" "}
+            <small className="bg-black/5 px-8 py-2 rounded-4 font-semibold">Ozyne Solutions</small>
           </p>
         </div>
         <div className="printer">
           <div className="overflow-hidden">
             <div className="receipt">
-              <div>
-                Delivery plan <span>Ozyne</span>
+              <div className="flex items-center justify-between">
+                <span>Delivery plan</span>
+                <span className="inline-flex items-center gap-6">
+                  <BrandLogo variant="mark" className="size-16" />
+                  Ozyne
+                </span>
               </div>
               {DAYS.map((d) => (
                 <ul key={d.day}>

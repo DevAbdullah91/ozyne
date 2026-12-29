@@ -70,7 +70,7 @@ export function FloatingChrome() {
             </section>
           ))}
           <a href="https://ozynesolutions.com/about/">
-            ozynesolutions.com/about ↗
+            ozynesolutions.com/about
           </a>
         </div>
       </dialog>
