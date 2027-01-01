@@ -1,69 +1,279 @@
-﻿export const services = [
-  [
-    "ERP solutions",
-    "erp-solutions",
-    "Connect inventory, orders, payroll and accounting in Vault ERP. Teams can follow one sale from the warehouse to the ledger.",
-  ],
-  [
-    "Custom software",
-    "software-development",
-    "Replace spreadsheet handoffs with internal tools, client portals and APIs that connect to the software your team already uses.",
-  ],
-  [
-    "Web development",
-    "web-development",
-    "Launch a fast website, store or customer portal. We build responsive interfaces with Next.js and React and test them on mobile.",
-  ],
-  [
-    "Mobile apps",
-    "mobile-development",
-    "Bring shopping, booking and account management to iOS and Android with native features like biometric sign-in and notifications.",
-  ],
-  [
-    "AI automation",
-    "ai-automation",
-    "Give agents access to approved data and tools so they can route tickets, prepare documents and flag decisions for human review.",
-  ],
-  [
-    "Digital marketing",
-    "digital-marketing",
-    "Connect search, paid campaigns and landing pages to your sales data so you can see which channels bring in customers.",
-  ],
-  [
-    "SaaS development",
-    "saas-development",
-    "Take a subscription product from prototype to launch with separate customer workspaces, usage tracking and billing.",
-  ],
-  [
-    "Cloud & DevOps",
-    "cloud-devops",
-    "Automate releases, monitor performance and plan for recovery across cloud infrastructure on AWS, Cloudflare and Vercel.",
-  ],
-  [
-    "Brand identity",
-    "brand-identity",
-    "Build a visual identity that carries through from the logo and typography to the components in your product.",
-  ],
-  [
-    "Content & video",
-    "content-creation",
-    "Show people how your product works with launch films, short social videos and motion graphics.",
-  ],
-  [
-    "PR management",
-    "pr-management",
-    "Plan product announcements, prepare press materials and connect your team with relevant publications.",
-  ],
-  [
-    "WhatsApp AI agents",
-    "whatsapp-ai-agents",
-    "Help customers check orders, book appointments and get support in English, Urdu or Arabic, with a handoff to your team.",
-  ],
-].map(([title, slug, body], i) => ({
-  title,
-  slug,
-  body,
-  num: String(i + 1).padStart(3, "0"),
+export interface ServiceDetailItem {
+  slug: string;
+  num: string;
+  shortNum: string;
+  eyebrow: string;
+  title: string;
+  headline: string;
+  body: string;
+  detail: string;
+  tags: string[];
+  image: string;
+  deliverables: string[];
+  timeline: string;
+  cadence: string;
+}
+
+export const SERVICE_CATALOG: ServiceDetailItem[] = [
+  {
+    slug: "erp-solutions",
+    num: "01",
+    shortNum: "001",
+    eyebrow: "ERP · Vault Netsuite",
+    title: "ERP Solutions",
+    headline: "Vault Netsuite ERP — one source of truth across every branch.",
+    body: "Vault Netsuite ERP — our flagship business operating system. Inventory, accounting, HR, production and CRM in one platform.",
+    detail:
+      "Connect inventory, procurement, orders, payroll, and general ledger accounting so teams follow every sale from warehouse to ledger.",
+    tags: ["Inventory", "Finance", "HR & CRM"],
+    image: "/images/service-acc-5.jpg",
+    deliverables: [
+      "Multi-Branch Inventory & Warehouse Routing",
+      "Automated General Ledger & Financial Controls",
+      "Payroll, HR Attendance & Vendor Disbursements",
+      "Integrated Production & CRM Pipeline Views",
+    ],
+    timeline: "4–8 Weeks",
+    cadence: "Phased Rollout",
+  },
+  {
+    slug: "software-development",
+    num: "02",
+    shortNum: "002",
+    eyebrow: "Core Engineering",
+    title: "Software Development",
+    headline: "Custom platforms, internal tools and APIs engineered to scale.",
+    body: "Custom platforms, internal tools and integrations engineered to scale.",
+    detail:
+      "Replace spreadsheet handoffs with purpose-built internal tools, client portals, and resilient microservices wired into your stack.",
+    tags: ["Architecture", "APIs", "Integrations"],
+    image: "/images/service-acc-2.jpg",
+    deliverables: [
+      "System Architecture & REST / GraphQL APIs",
+      "Role-Based Internal Portals & Dashboards",
+      "Legacy & Third-Party ERP / CRM Integrations",
+      "Automated QA, CI/CD & Full Documentation",
+    ],
+    timeline: "6–8 Weeks",
+    cadence: "2-Week Sprints",
+  },
+  {
+    slug: "web-development",
+    num: "03",
+    shortNum: "003",
+    eyebrow: "Edge Web Platforms",
+    title: "Website Development",
+    headline: "High-performance websites & stores built with Next.js 16.",
+    body: "High-performance sites that convert.",
+    detail:
+      "Sub-second websites, custom storefronts, and interactive customer portals engineered with Next.js and React for speed and conversion.",
+    tags: ["Next.js 16", "React 19", "SEO"],
+    image: "/images/service-acc-1.jpg",
+    deliverables: [
+      "Next.js 16 App Router & Edge Performance",
+      "Responsive UI & Bespoke Motion Systems",
+      "Headless CMS & Technical SEO Architecture",
+      "Analytics, Funnel & Conversion Instrumentation",
+    ],
+    timeline: "4–6 Weeks",
+    cadence: "2-Week Sprints",
+  },
+  {
+    slug: "mobile-development",
+    num: "04",
+    shortNum: "004",
+    eyebrow: "iOS & Android",
+    title: "Mobile App Development",
+    headline: "60–120fps iOS & Android apps from one clean codebase.",
+    body: "iOS & Android, one codebase.",
+    detail:
+      "Bring shopping, booking, biometric checkout, and live notifications to iOS and Android with native-grade polish and offline reliability.",
+    tags: ["iOS", "Android", "React Native"],
+    image: "/images/service-acc-3.jpg",
+    deliverables: [
+      "iOS & Android React Native / SwiftUI Builds",
+      "FaceID / Biometric Sign-In & Push Alerts",
+      "Offline-First Sync & Local Persistence",
+      "App Store & Google Play Release Pipeline",
+    ],
+    timeline: "6–10 Weeks",
+    cadence: "2-Week Sprints",
+  },
+  {
+    slug: "ai-automation",
+    num: "05",
+    shortNum: "005",
+    eyebrow: "Agentic Intelligence",
+    title: "AI Automation",
+    headline: "Autonomous agents & workflows that remove manual work.",
+    body: "Agents and workflows that remove manual work — lead handling, support, operations and reporting on autopilot.",
+    detail:
+      "Deterministic RAG pipelines and LangGraph agent swarms connected to your CRM, ERP, and knowledge bases with human-in-the-loop guardrails.",
+    tags: ["LangGraph", "Deterministic RAG", "Workflows"],
+    image: "/images/service-acc-4.jpg",
+    deliverables: [
+      "Autonomous LangGraph & Multi-Agent Pipelines",
+      "Private Vector Knowledge Indexing (Qdrant RAG)",
+      "Human-in-the-Loop Approval & Audit Controls",
+      "n8n, Slack, CRM & ERP Tool Execution",
+    ],
+    timeline: "3–5 Weeks",
+    cadence: "2-Week Sprints",
+  },
+  {
+    slug: "digital-marketing",
+    num: "06",
+    shortNum: "006",
+    eyebrow: "Growth & Acquisition",
+    title: "Digital Marketing",
+    headline: "Full-funnel growth systems anchored to measurable revenue.",
+    body: "Full-funnel growth: strategy, creative, media and analytics under one roof.",
+    detail:
+      "Connect technical SEO, paid acquisition, conversion landing pages, and revenue telemetry so every campaign proves clear ROI.",
+    tags: ["SEO", "Paid Media", "Analytics"],
+    image: "/images/service-acc-6.jpg",
+    deliverables: [
+      "Technical SEO & Search Authority Programs",
+      "High-Converting Campaign Landing Pages",
+      "Creative Testing & Performance Media Loops",
+      "Full-Funnel Revenue & Cohort Attribution",
+    ],
+    timeline: "2–4 Weeks",
+    cadence: "Monthly Retainer",
+  },
+  {
+    slug: "saas-development",
+    num: "07",
+    shortNum: "007",
+    eyebrow: "Subscription Products",
+    title: "SaaS Development",
+    headline: "Multi-tenant platforms, subscription engines & automated scaling.",
+    body: "Multi-tenant platforms, subscription engines & automated scaling.",
+    detail:
+      "Take your SaaS from architecture to recurring revenue with isolated workspaces, Stripe metering, SSO authentication, and live telemetry.",
+    tags: ["Multi-Tenant", "Stripe Billing", "PostgreSQL"],
+    image: "/images/service-acc-1.jpg",
+    deliverables: [
+      "Multi-Tenant Workspace & RBAC Architecture",
+      "Stripe Subscription, Seat & Usage Metering",
+      "Onboarding Flows, Webhooks & Admin Portals",
+      "High-Concurrency PostgreSQL & Analytics",
+    ],
+    timeline: "6–10 Weeks",
+    cadence: "2-Week Sprints",
+  },
+  {
+    slug: "cloud-devops",
+    num: "08",
+    shortNum: "008",
+    eyebrow: "Resilient Infrastructure",
+    title: "Cloud & DevOps",
+    headline: "Zero-downtime CI/CD, Kubernetes & resilient global infrastructure.",
+    body: "Zero-downtime CI/CD, Kubernetes & resilient global infrastructure.",
+    detail:
+      "Automate deployments, Harden AWS / Cloudflare edge clusters, and guarantee automated recovery across distributed production workloads.",
+    tags: ["AWS", "Cloudflare", "Docker & CI/CD"],
+    image: "/images/service-acc-2.jpg",
+    deliverables: [
+      "AWS VPC, Kubernetes & Container Orchestration",
+      "Zero-Downtime CI/CD & Preview Environments",
+      "Cloudflare WAF, Edge Caching & DNS Security",
+      "Observability, Alerting & Disaster Recovery",
+    ],
+    timeline: "2–4 Weeks",
+    cadence: "2-Week Sprints",
+  },
+  {
+    slug: "brand-identity",
+    num: "09",
+    shortNum: "009",
+    eyebrow: "Visual Systems",
+    title: "Brand Identity Design",
+    headline: "Distinct logos, typography & scalable design systems.",
+    body: "Logos, systems & guidelines.",
+    detail:
+      "Craft an unmistakable visual identity that carries seamlessly from brand guidelines and pitch decks into Figma component libraries.",
+    tags: ["Logo & Mark", "Design Tokens", "Guidelines"],
+    image: "/images/service-acc-3.jpg",
+    deliverables: [
+      "Primary Logo, Mark Variants & Visual Language",
+      "Typography Hierarchy & Color Token Architecture",
+      "Figma Component Library & UI Style Guide",
+      "Launch Social & Pitch Collateral Kit",
+    ],
+    timeline: "2–4 Weeks",
+    cadence: "Weekly Reviews",
+  },
+  {
+    slug: "content-creation",
+    num: "10",
+    shortNum: "010",
+    eyebrow: "Motion & Storytelling",
+    title: "Content Creation",
+    headline: "4K product launch films, motion graphics & editorial copy.",
+    body: "Video, design & copy.",
+    detail:
+      "Explain sophisticated software clearly with high-craft product demos, kinetic motion films, and crisp landing-page messaging.",
+    tags: ["Launch Video", "Motion", "Copywriting"],
+    image: "/images/service-acc-4.jpg",
+    deliverables: [
+      "4K Product Explainer & Launch Motion Films",
+      "Interactive Feature Visuals & UI Mockups",
+      "Short-Form Social & Founder Video Edits",
+      "Technical Product Positioning & Copy",
+    ],
+    timeline: "2–3 Weeks",
+    cadence: "Sprint-Based",
+  },
+  {
+    slug: "pr-management",
+    num: "11",
+    shortNum: "011",
+    eyebrow: "Authority & Reach",
+    title: "PR Management",
+    headline: "Strategic launch announcements, media relations & reputation.",
+    body: "Reputation & reach.",
+    detail:
+      "Plan funding, product, and milestone announcements with Tier-1 press kits, executive thought leadership, and curated media outreach.",
+    tags: ["Press Kits", "Media Outreach", "Launch PR"],
+    image: "/images/service-acc-5.jpg",
+    deliverables: [
+      "Narrative Positioning & Media Press Kits",
+      "Tech & Business Publication Outreach",
+      "Founder Thought-Leadership Ghostwriting",
+      "Crisis Comms & Brand Reputation Monitoring",
+    ],
+    timeline: "Ongoing",
+    cadence: "Monthly Retainer",
+  },
+  {
+    slug: "whatsapp-ai-agents",
+    num: "12",
+    shortNum: "012",
+    eyebrow: "Conversational AI",
+    title: "WhatsApp AI Agents",
+    headline: "Sell, book & support autonomously on WhatsApp.",
+    body: "Sell & support on WhatsApp.",
+    detail:
+      "Deploy multilingual WhatsApp Business Cloud agents fluent in English, Urdu, and Arabic—tracking orders, booking calls, and handing off cleanly to your team.",
+    tags: ["WhatsApp Cloud", "Multilingual", "CRM Sync"],
+    image: "/images/service-acc-6.jpg",
+    deliverables: [
+      "Official WhatsApp Business Cloud Integration",
+      "English, Urdu & Arabic Conversational Flows",
+      "Live Catalog, Booking & Order Status Lookups",
+      "Instant Human Handoff & CRM Logging",
+    ],
+    timeline: "2–4 Weeks",
+    cadence: "2-Week Sprints",
+  },
+];
+
+export const services = SERVICE_CATALOG.map((s) => ({
+  title: s.title,
+  slug: s.slug,
+  body: s.body,
+  num: s.shortNum,
 }));
 export const projects = [
   [

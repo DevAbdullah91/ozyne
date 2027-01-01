@@ -3,56 +3,45 @@
 import React, { useState } from "react";
 import { TornSeam } from "../ui/TornSeam";
 import { SplitButton } from "../ui/SplitButton";
-import { whatsapp } from "../studio";
+import { SummitHero } from "../ui/SummitHero";
+import { ContactProcessCards } from "../ui/ContactProcessCards";
+import { ArchitecturalCta } from "../ui/ArchitecturalCta";
+import { SERVICE_CATALOG, whatsapp } from "../studio";
 
-const SERVICES_OPTIONS = [
-  "AI Automation",
-  "Vault ERP",
-  "Web Platform",
-  "Mobile App",
-  "Custom Software",
-  "Brand & UI",
-];
+const SERVICES_OPTIONS = SERVICE_CATALOG.map((s) => s.title);
 
 const TIMELINES = ["ASAP (2–4 wks)", "1–2 months", "3+ months", "Exploring"];
 
 export function ContactPageContent() {
-  const [selectedService, setSelectedService] = useState("AI Automation");
+  const [selectedService, setSelectedService] = useState(
+    SERVICES_OPTIONS[0] || "ERP Solutions",
+  );
   const [selectedTimeline, setSelectedTimeline] = useState("1–2 months");
   const [sent, setSent] = useState(false);
 
   return (
     <main className="overflow-x-clip bg-off-white text-ink">
-      {/* SECTION 1: EDITORIAL HERO (Dark BG) */}
-      <section
+      {/* SECTION 1: EDITORIAL SUMMIT HERO */}
+      <SummitHero
         id="contact-hero"
-        className="seam-room relative isolate overflow-hidden bg-[#06130f] px-16 pt-128 pb-72 lg:px-80 lg:pt-160 lg:pb-104"
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-120 right-0 size-520 rounded-full opacity-15 blur-3xl"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(93,255,192,0.4) 0%, rgba(124,92,255,0.15) 50%, transparent 75%)",
-          }}
-        />
-        <div className="mx-auto max-w-1440 relative z-10 flex flex-col gap-24">
-          <span className="inline-flex w-fit items-center gap-8 rounded-full border border-[#5dffc0]/30 bg-[#0d2b22] px-14 py-6 font-sans text-[13px] font-semibold text-[#5dffc0]">
-            <span className="size-6 rounded-full bg-[#5dffc0]" />
-            Ozyne Solutions · Contact
-          </span>
-
-          <h1 className="font-display text-[54px] sm:text-[76px] lg:text-[98px] font-normal leading-[1.01] tracking-[-0.035em] text-[#5dffc0] max-w-1200">
-            Let&apos;s make the next move clear.
-          </h1>
-
-          <p className="font-sans text-[20px] sm:text-[24px] leading-[1.55] text-ghost-grey max-w-820">
-            Tell us what you are building, where the friction is, and what a
-            better outcome looks like. We&apos;ll reply within one business day
-            with a clear plan.
-          </p>
-        </div>
-      </section>
+        badge="Ozyne Solutions · Contact"
+        titlePrefix="Let's make the next"
+        titleAccent="move clear."
+        subtitle="Tell us what you are building, where the friction is, and what a better outcome looks like. We'll reply within one business day."
+        ctaLabel="Start your brief"
+        ctaHref="#contact-form"
+        bottomPill="Direct Access to Senior Engineers"
+        bottomItems={[
+          "Karachi HQ",
+          "Dubai",
+          "London",
+          "San Francisco",
+          "Toronto",
+          "24h Response",
+          "Senior Team",
+          "Fixed Scope",
+        ]}
+      />
 
       <TornSeam topColor="#06130f" bottomColor="#ffffff" seed={1} />
 
@@ -198,7 +187,7 @@ export function ContactPageContent() {
                           onClick={() => setSelectedService(service)}
                           className={`rounded-full px-16 py-8 font-sans text-[13.5px] font-semibold transition-all cursor-pointer ${
                             active
-                              ? "bg-[#0b1f19] text-[#5dffc0]"
+                              ? "bg-[#0b1f19] text-[#eab34b]"
                               : "border border-[#0b1f19]/15 bg-white text-[#3c5249] hover:border-[#0d8a63]"
                           }`}
                         >
@@ -294,69 +283,11 @@ export function ContactPageContent() {
 
       <TornSeam topColor="#ffffff" bottomColor="#06130f" seed={2} />
 
-      {/* SECTION 3: WHAT HAPPENS NEXT (Dark BG) */}
-      <section
-        id="contact-process"
-        className="seam-room relative bg-[#06130f] px-16 py-72 text-white lg:px-80 lg:py-112"
-      >
-        <div className="mx-auto max-w-1440 flex flex-col gap-40 lg:gap-56">
-          <div className="flex flex-col gap-14 max-w-680">
-            <span className="inline-flex w-fit items-center gap-8 rounded-full border border-[#5dffc0]/30 bg-[#0d2b22] px-14 py-5 font-sans text-[13px] font-semibold text-[#5dffc0]">
-              <span className="size-6 rounded-full bg-[#5dffc0]" />
-              What Happens Next
-            </span>
-            <h2 className="font-display text-headline-10 font-semibold text-white">
-              From first message{" "}
-              <span className="brand-gradient">to first sprint.</span>
-            </h2>
-          </div>
+      {/* SECTION 3: MOTION FEATURE CARDS — WHAT HAPPENS NEXT (Dark BG) */}
+      <ContactProcessCards />
 
-          <div className="grid grid-cols-1 gap-24 md:grid-cols-3">
-            {[
-              {
-                step: "01",
-                time: "Within 24 hours",
-                title: "Brief review & reply",
-                desc: "A senior architect reviews your goals and replies with initial questions or a calendar link—no sales scripts.",
-              },
-              {
-                step: "02",
-                time: "30-min call",
-                title: "Architecture & scope",
-                desc: "We map the fastest path to launch, align on stack and milestones, and flag any hidden technical risks early.",
-              },
-              {
-                step: "03",
-                time: "Week 1 kickoff",
-                title: "Dedicated pod",
-                desc: "You get a shared Slack/WhatsApp channel with your engineers and designers, shipping production builds every two weeks.",
-              },
-            ].map((item) => (
-              <article
-                key={item.step}
-                className="flex flex-col justify-between gap-24 rounded-[22px] border border-white/10 bg-[#0b1f19] p-28 sm:p-32"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="inline-flex size-42 items-center justify-center rounded-full bg-[#5dffc0] font-display text-[15px] font-semibold text-[#06130f]">
-                    {item.step}
-                  </span>
-                  <span className="font-sans text-[13px] font-semibold text-[#5dffc0]">
-                    {item.time}
-                  </span>
-                </div>
-                <div className="flex flex-col gap-10">
-                  <h3 className="font-display text-[24px] font-semibold text-white">
-                    {item.title}
-                  </h3>
-                  <p className="font-sans text-[15.5px] leading-[1.6] text-ghost-grey">
-                    {item.desc}
-                  </p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* SECTION 4: ARCHITECTURAL SKY CLOSING CTA (Dark BG) */}
+      <ArchitecturalCta id="contact-cta" ctaHref="#contact-form" />
     </main>
   );
 }

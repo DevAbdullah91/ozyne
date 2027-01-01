@@ -69,28 +69,29 @@ export function FaqSection() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
-    <div
+    <section
       id="faq"
       data-page-builder-section="faqSection"
-      className="seam-room relative isolate bg-off-white px-16 py-72 text-ink lg:px-80 lg:py-112"
+      className="relative isolate px-16 py-72 lg:px-80 lg:py-112"
+      style={{ backgroundColor: "#ffffff", color: "#06130f" }}
     >
       <div className="mx-auto max-w-1440 grid grid-cols-1 gap-48 lg:grid-cols-12">
         {/* Sticky Left Column */}
         <div className="lg:col-span-4 flex flex-col gap-24 lg:sticky lg:top-120 lg:self-start">
-          <h2 className="text-headline-10 font-medium text-balance">
+          <h2 className="text-headline-10 font-medium text-balance text-[#06130f]">
             Working with Ozyne
           </h2>
           <SplitButton
             left="Start"
             right="a project"
-            href="#contact"
-            variant="light"
+            href="/contact"
+            variant="dark"
             size="md"
           />
         </div>
 
         {/* Right Accordion Column */}
-        <div className="lg:col-span-8 flex flex-col divide-y divide-white/15 border-y border-white/15">
+        <div className="lg:col-span-8 flex flex-col divide-y divide-[#0b1f19]/15 border-y border-[#0b1f19]/15">
           {FAQS.map((item, idx) => {
             const isOpen = openIdx === idx;
             const num = String(idx + 1).padStart(3, "0");
@@ -103,19 +104,19 @@ export function FaqSection() {
                   className="flex w-full items-start justify-between gap-16 text-left cursor-pointer group"
                 >
                   <div className="flex flex-wrap items-baseline gap-12">
-                    <span className="font-sans text-caption-20 font-bold text-accent tabular-nums">
+                    <span className="font-sans text-caption-20 font-bold text-[#087b55] tabular-nums">
                       {num}
                     </span>
-                    <span className="text-body-20 font-semibold text-ink group-hover:text-accent transition-colors">
+                    <span className="text-body-20 font-semibold text-[#06130f] group-hover:text-[#087b55] transition-colors">
                       {item.q}
                     </span>
                   </div>
-                  <span className="font-sans text-body-20 font-semibold text-ink/80 shrink-0">
+                  <span className="font-sans text-body-20 font-semibold text-[#06130f]/80 shrink-0">
                     {isOpen ? "−" : "+"}
                   </span>
                 </button>
                 {isOpen && (
-                  <div className="mt-16 flex flex-col gap-14 pr-16 lg:pr-24 text-body-10 text-ghost-grey leading-relaxed">
+                  <div className="mt-16 flex flex-col gap-14 pr-16 lg:pr-24 text-body-10 text-[#31564b] leading-relaxed">
                     {item.a.map((para, pIdx) => (
                       <p key={pIdx}>{para}</p>
                     ))}
@@ -126,6 +127,6 @@ export function FaqSection() {
           })}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

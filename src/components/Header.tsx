@@ -76,16 +76,16 @@ export function Header() {
             backgroundSize: "4px 4px",
           }}
         >
-          {/* Desktop Pill */}
-          <div className="rounded-4 hidden flex-col gap-6 overflow-hidden bg-off-white p-6 ring-1 ring-white/10 lg:flex w-fit">
-            <ul className="text-[15px] font-medium relative flex items-center font-sans">
-              <li className="mr-8">
+          {/* Desktop Pill — slightly larger & wider */}
+          <div className="rounded-4 hidden flex-col gap-8 overflow-hidden bg-off-white p-8 ring-1 ring-white/10 lg:flex w-fit">
+            <ul className="text-[16px] font-semibold relative flex items-center gap-4 font-sans">
+              <li className="mr-10">
                 <a
                   aria-label="Home"
                   className="flex aspect-square h-full items-center text-ink"
                   href="/"
                 >
-                  <BrandLogo className="shrink-0 size-34" />
+                  <BrandLogo className="shrink-0 size-38" />
                 </a>
               </li>
               {NAV_ITEMS.map((item) => (
@@ -94,14 +94,14 @@ export function Header() {
                     aria-current={
                       activeHash === item.href ? "location" : undefined
                     }
-                    className="relative z-1 flex h-36 items-center px-14 whitespace-nowrap rounded-3 transition-colors duration-300 [--odometer-progress:0] motion-safe:hover:[--odometer-progress:1] text-ink/85 hover:text-ink"
+                    className="relative z-1 flex h-42 items-center px-20 whitespace-nowrap rounded-3 transition-colors duration-300 [--odometer-progress:0] motion-safe:hover:[--odometer-progress:1] text-ink/90 hover:text-ink"
                     href={item.href}
                   >
                     <OdometerText text={item.label} />
                     {item.dot && (
                       <span
                         aria-hidden="true"
-                        className="ml-4 -mt-8 size-4 rounded-full bg-accent"
+                        className="ml-5 -mt-8 size-5 rounded-full bg-accent"
                       />
                     )}
                   </a>
@@ -111,12 +111,12 @@ export function Header() {
 
             {/* Marquee Announcement Strip */}
             <a
-              href="#contact"
-              className="flex w-0 min-w-full h-26 items-center overflow-hidden rounded-2 bg-accent font-sans text-[13px] font-semibold text-black-deep hover:bg-white transition-colors"
+              href="/contact"
+              className="flex w-0 min-w-full h-30 items-center overflow-hidden rounded-2 bg-accent font-sans text-[14px] font-semibold text-black-deep hover:bg-white transition-colors"
             >
               <div className="flex whitespace-nowrap animate-marquee">
                 {[0, 1, 2, 3].map((i) => (
-                  <span key={i} className="px-12">
+                  <span key={i} className="px-16">
                     {MARQUEE_TEXT}
                   </span>
                 ))}
@@ -124,30 +124,31 @@ export function Header() {
             </a>
           </div>
 
-          {/* Mobile Pill */}
-          <div className="rounded-4 flex flex-col gap-4 overflow-hidden bg-off-white p-4 ring-1 ring-white/10 lg:hidden">
-            <div className="flex items-center justify-between gap-16">
+          {/* Mobile Pill — slightly larger & clearer */}
+          <div className="rounded-4 flex flex-col gap-6 overflow-hidden bg-off-white p-6 ring-1 ring-white/10 lg:hidden">
+            <div className="flex items-center justify-between gap-20">
               <a
                 aria-label="Home"
                 className="flex items-center text-ink"
-                href="#"
+                href="/"
               >
-                <BrandLogo className="shrink-0 size-24" />
+                <BrandLogo className="shrink-0 size-28" />
               </a>
               <button
-                className="flex items-center justify-between w-116 text-ink font-sans font-medium text-ui"
+                type="button"
+                className="flex items-center justify-between w-128 px-4 text-ink font-sans font-semibold text-[15px] cursor-pointer"
                 aria-expanded={mobileOpen}
                 onClick={() => setMobileOpen(!mobileOpen)}
               >
                 Menu
-                <span className="grid place-items-center size-24 bg-black/10 text-ui-20">
+                <span className="grid place-items-center size-28 rounded-2 bg-white/10 text-[18px]">
                   {mobileOpen ? "×" : "+"}
                 </span>
               </button>
             </div>
             <a
-              href="#contact"
-              className="block w-152 overflow-hidden bg-ghost-grey text-ui font-sans font-semibold text-black-deep"
+              href="/contact"
+              className="block w-180 overflow-hidden rounded-2 bg-accent py-2 text-[13px] font-sans font-semibold text-black-deep"
             >
               <span className="flex w-max animate-marquee">
                 {[0, 1].map((i) => (
@@ -158,13 +159,13 @@ export function Header() {
               </span>
             </a>
             {mobileOpen && (
-              <ul className="flex flex-col gap-6 border-t border-white/10 pt-10 pb-6 font-sans font-medium text-body-10">
+              <ul className="flex flex-col gap-6 border-t border-white/10 pt-10 pb-6 font-sans font-semibold text-[16px]">
                 {NAV_ITEMS.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
                       onClick={() => setMobileOpen(false)}
-                      className="block px-10 py-8 text-ink/90 hover:text-accent"
+                      className="block px-12 py-8 text-ink/90 hover:text-accent"
                     >
                       {item.label}
                     </a>

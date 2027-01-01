@@ -40,7 +40,7 @@ export function ShowcaseSection() {
                   alt={project.title + " illustration"}
                   className="size-full"
                 />
-                <span className="absolute top-12 right-12 rounded-6 bg-[#06130f]/90 border border-[#5dffc0]/35 px-12 py-6 font-sans text-[13.5px] font-semibold text-accent backdrop-blur-xs">
+                <span className="absolute top-12 right-12 rounded-6 bg-[#06130f]/90 border border-[#eab34b]/35 px-12 py-6 font-sans text-[13.5px] font-semibold text-accent backdrop-blur-xs">
                   {project.year} · {project.category}
                 </span>
               </div>

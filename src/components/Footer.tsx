@@ -15,20 +15,23 @@ const MENU_COLUMNS = [
   {
     heading: "Services",
     links: [
-      { label: "Vault ERP Solutions", href: "/services/erp-solutions" },
-      { label: "Custom Software", href: "/services/software-development" },
-      { label: "Web Engineering", href: "/services/web-development" },
-      { label: "Mobile Apps", href: "/services/mobile-development" },
+      { label: "ERP Solutions", href: "/services/erp-solutions" },
+      { label: "Software Development", href: "/services/software-development" },
+      { label: "Website Development", href: "/services/web-development" },
+      { label: "Mobile App Development", href: "/services/mobile-development" },
       { label: "AI Automation", href: "/services/ai-automation" },
-      { label: "Growth Systems", href: "/services/digital-marketing" },
+      { label: "Digital Marketing", href: "/services/digital-marketing" },
     ],
   },
   {
-    heading: "Solutions",
+    heading: "Capabilities",
     links: [
-      { label: "All Services", href: "/services" },
-      { label: "AI Workflows", href: "/services/ai-automation" },
-      { label: "Enterprise ERP", href: "/services/erp-solutions" },
+      { label: "SaaS Development", href: "/services/saas-development" },
+      { label: "Cloud & DevOps", href: "/services/cloud-devops" },
+      { label: "Brand Identity Design", href: "/services/brand-identity" },
+      { label: "Content Creation", href: "/services/content-creation" },
+      { label: "PR Management", href: "/services/pr-management" },
+      { label: "WhatsApp AI Agents", href: "/services/whatsapp-ai-agents" },
     ],
   },
   {
@@ -86,7 +89,7 @@ export function Footer() {
         <div className="outro-stage">
           <Tunnel ending />
           <div className="outro-copy flex max-w-440 flex-col items-center gap-20 text-center lg:gap-24">
-            <BrandLogo variant="mark" className="size-64 drop-shadow-[0_0_28px_rgba(93,255,192,0.35)]" />
+            <BrandLogo variant="mark" className="size-64 drop-shadow-[0_0_28px_rgba(234, 179, 75,0.35)]" />
             <h2 className="text-headline-10 font-medium text-balance whitespace-pre-line">
               {"Ready to\nbuild?"}
             </h2>
@@ -102,7 +105,7 @@ export function Footer() {
         </div>
       </div>
 
-      <TornSeam topColor="#0b1f19" bottomColor="#ffffff" seed={6} />
+      <TornSeam topColor="#0b1f19" bottomColor="#ffffff" seed={9} />
 
       {/* TitanX-style Light/White Footer Content */}
       <div

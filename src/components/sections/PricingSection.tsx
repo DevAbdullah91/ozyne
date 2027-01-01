@@ -25,7 +25,7 @@ export function PricingSection() {
     <div
       id="contact"
       data-page-builder-section="pricingSection"
-      className="bg-off-white px-16 py-72 text-ink lg:px-80 lg:py-112"
+      className="seam-room bg-off-white px-16 py-72 text-ink lg:px-80 lg:py-112"
     >
       <div className="mx-auto max-w-1440 flex flex-col gap-48 lg:gap-64">
         <div className="flex flex-col gap-24 lg:flex-row lg:items-end lg:justify-between">

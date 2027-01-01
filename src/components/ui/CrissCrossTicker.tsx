@@ -38,7 +38,7 @@ function NodeClusterIcon({ colored = true }: { colored?: boolean }) {
               gradientUnits="userSpaceOnUse"
             >
               <stop offset="0%" stopColor="#38bdf8" />
-              <stop offset="52%" stopColor="#5dffc0" />
+              <stop offset="52%" stopColor="#eab34b" />
               <stop offset="100%" stopColor="#bef264" />
             </linearGradient>
           </defs>
@@ -50,7 +50,7 @@ function NodeClusterIcon({ colored = true }: { colored?: boolean }) {
             strokeLinejoin="round"
           />
           <circle cx="12.5" cy="4.5" r="2.1" fill="#38bdf8" />
-          <circle cx="7" cy="8.5" r="2.1" fill="#5dffc0" />
+          <circle cx="7" cy="8.5" r="2.1" fill="#eab34b" />
           <circle cx="13" cy="11.5" r="2.1" fill="#86efac" />
           <circle cx="7.5" cy="15.5" r="2.1" fill="#bef264" />
         </>
@@ -77,20 +77,13 @@ export function CrissCrossTicker() {
   return (
     <section
       aria-label="Ozyne Studio Highlights"
-      className="relative z-0 overflow-x-clip bg-transparent py-72 lg:py-96 select-none"
+      className="relative z-0 overflow-x-clip py-72 sm:py-96 select-none"
+      style={{ backgroundColor: "#ffffff" }}
     >
-      <div className="mx-auto max-w-1440 px-16 lg:px-80 mb-36 flex flex-col gap-10">
-        <span className="font-sans text-[13px] font-semibold uppercase tracking-[0.06em] text-[#5dffc0]">
-          Why Teams Choose Ozyne
-        </span>
-        <h2 className="font-display text-headline-10 font-medium text-white">
-          Engineered for <span className="brand-gradient">lasting momentum.</span>
-        </h2>
-      </div>
       {/* Subtle cyan-emerald ambient glow behind the ribbon intersection */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-140 w-[min(90vw,780px)] rounded-full bg-[radial-gradient(ellipse,rgba(56,189,248,0.14)_0%,rgba(93,255,192,0.12)_45%,transparent_75%)] blur-2xl"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-140 w-[min(90vw,780px)] rounded-full bg-[radial-gradient(ellipse,rgba(56,189,248,0.14)_0%,rgba(234, 179, 75,0.12)_45%,transparent_75%)] blur-2xl"
       />
 
       <div className="relative flex min-h-[150px] sm:min-h-[190px] items-center justify-center">
@@ -119,7 +112,7 @@ export function CrissCrossTicker() {
         </div>
 
         {/* FRONT RIBBON: Elevated dark charcoal-emerald band tilted diagonally upward with cyan → mint → lime gradient text */}
-        <div className="relative z-10 w-[130vw] -mx-[15vw] -rotate-[5.2deg] sm:-rotate-[6.4deg] border-y border-[#5dffc0]/20 bg-[#121c19] py-16 sm:py-18 shadow-[0_22px_55px_rgba(0,0,0,0.72)]">
+        <div className="relative z-10 w-[130vw] -mx-[15vw] -rotate-[5.2deg] sm:-rotate-[6.4deg] border-y border-[#eab34b]/20 bg-[#121c19] py-16 sm:py-18 shadow-[0_22px_55px_rgba(0,0,0,0.72)]">
           <div className="flex w-max animate-marquee-slow items-center hover:[animation-play-state:paused]">
             {[0, 1, 2].map((loop) => (
               <div key={loop} className="flex items-center">
@@ -133,7 +126,7 @@ export function CrissCrossTicker() {
                       className="bg-clip-text text-transparent"
                       style={{
                         backgroundImage:
-                          "linear-gradient(90deg, #56ccf2 0%, #5dffc0 52%, #c9f269 100%)",
+                          "linear-gradient(90deg, #56ccf2 0%, #eab34b 52%, #c9f269 100%)",
                       }}
                     >
                       {text}

@@ -1,15 +1,9 @@
 import type { MetadataRoute } from "next";
+import { SERVICE_CATALOG } from "@/components/studio";
 
 const BASE_URL = "https://ozynesolutions.com";
 
-const SERVICE_SLUGS = [
-  "web-development",
-  "software-development",
-  "mobile-development",
-  "ai-automation",
-  "erp-solutions",
-  "digital-marketing",
-];
+const SERVICE_SLUGS = SERVICE_CATALOG.map((s) => s.slug);
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

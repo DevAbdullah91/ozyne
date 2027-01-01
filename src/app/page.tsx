@@ -21,17 +21,19 @@ export default function Home() {
         <HeroSection />
         <EstimateSection />
         <CrissCrossTicker />
-        <TornSeam topColor="#09201b" bottomColor="#040e0c" seed={1} />
+        <TornSeam topColor="#ffffff" bottomColor="#0b1f19" seed={2} />
         <BenefitsSection />
-        <TornSeam topColor="#081a15" bottomColor="#ffffff" seed={2} />
+        <TornSeam topColor="#0b1f19" bottomColor="#ffffff" seed={3} />
         <IdeSection />
-        <TornSeam topColor="#ffffff" bottomColor="#081a15" seed={3} />
+        <TornSeam topColor="#ffffff" bottomColor="#0b1f19" seed={4} />
         <ShowcaseSection />
+        <TornSeam topColor="#0b1f19" bottomColor="#ffffff" seed={5} />
         <StatsSection />
-        <TornSeam topColor="#040e0c" bottomColor="#09201b" seed={4} />
+        <TornSeam topColor="#ffffff" bottomColor="#0b1f19" seed={6} />
         <PricingSection />
-        <TornSeam topColor="#09201b" bottomColor="#040e0c" seed={5} />
+        <TornSeam topColor="#0b1f19" bottomColor="#ffffff" seed={7} />
         <FaqSection />
+        <TornSeam topColor="#ffffff" bottomColor="#0b1f19" seed={8} />
       </main>
       <Footer />
     </>

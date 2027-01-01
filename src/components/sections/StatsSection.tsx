@@ -10,6 +10,10 @@ export interface ImpactStatItem {
   ctaLabel: string;
   link: string;
   accent: string;
+  cardInk?: string;
+  cardMuted?: string;
+  cardButtonBg?: string;
+  cardButtonInk?: string;
 }
 
 const OZYNE_STATS: ImpactStatItem[] = [
@@ -21,7 +25,7 @@ const OZYNE_STATS: ImpactStatItem[] = [
       "Autonomous LangGraph & WhatsApp agents resolve tickets, match invoices, and route ops 24/7.",
     ctaLabel: "Explore AI results",
     link: "#portfolio",
-    accent: "#5dffc0",
+    accent: "#eab34b",
   },
   {
     value: "$42M+",
@@ -31,7 +35,7 @@ const OZYNE_STATS: ImpactStatItem[] = [
       "Low-latency Go & Next.js platforms engineered for cross-border payments and enterprise traffic.",
     ctaLabel: "View case studies",
     link: "#portfolio",
-    accent: "#b9f7df",
+    accent: "#f3ede0",
   },
   {
     value: "14 d",
@@ -41,7 +45,11 @@ const OZYNE_STATS: ImpactStatItem[] = [
       "Direct collaboration with senior engineers shipping production-ready builds every two weeks.",
     ctaLabel: "Start a project",
     link: "#contact",
-    accent: "#2fae88",
+    accent: "#0b241d",
+    cardInk: "#ffffff",
+    cardMuted: "#b9d4c9",
+    cardButtonBg: "#eab34b",
+    cardButtonInk: "#06130f",
   },
   {
     value: "150+",
@@ -51,7 +59,7 @@ const OZYNE_STATS: ImpactStatItem[] = [
       "Trusted by startups and enterprise teams across Pakistan, the US, the UK, and the UAE.",
     ctaLabel: "Book a strategy call",
     link: "#contact",
-    accent: "#8ffad6",
+    accent: "#dce8e2",
   },
 ];
 
@@ -183,21 +191,23 @@ export function StatsSection({
     <section
       id="impact"
       aria-label="Ozyne Impact & Key Results"
-      className="seam-room relative bg-off-white px-16 py-72 text-ink sm:px-32 lg:px-80 lg:py-112"
+      className="relative px-16 py-72 sm:px-32 lg:px-80 lg:py-112"
+      style={{ backgroundColor: "#ffffff", color: "#06130f" }}
     >
       <div className="mx-auto max-w-1440 flex flex-col gap-36 lg:gap-48">
         {/* Clean Editorial Header */}
         <div className="flex flex-col gap-16 sm:flex-row sm:items-end sm:justify-between">
           <div className="flex flex-col gap-12 max-w-640">
-            <span className="inline-flex w-fit items-center gap-8 rounded-full border border-[#5dffc0]/30 bg-[#0d2b22] px-14 py-5 font-sans text-[13px] font-semibold text-[#5dffc0]">
-              <span className="size-6 rounded-full bg-[#5dffc0]" />
+            <span className="inline-flex w-fit items-center gap-8 rounded-full border border-[#0b1f19]/15 bg-[#f2f8f5] px-14 py-5 font-sans text-[13px] font-semibold text-[#087b55]">
+              <span className="size-6 rounded-full bg-[#087b55]" />
               Proven Impact
             </span>
-            <h2 className="text-headline-10 font-semibold text-white">
-              Numbers worth <span className="brand-gradient">exploring.</span>
+            <h2 className="text-headline-10 font-semibold text-[#06130f]">
+              Numbers worth{" "}
+              <span className="text-[#087b55]">exploring.</span>
             </h2>
           </div>
-          <p className="text-body-10 text-ghost-grey max-w-380">
+          <p className="text-body-10 text-[#31564b] max-w-380">
             Click any metric card to expand the story and outcomes behind our
             shipped platforms.
           </p>
@@ -210,18 +220,22 @@ export function StatsSection({
             {items.map((item, index) => {
               const expanded = index === active;
               const link = item.link.trim();
+              const itemInk = item.cardInk ?? ink;
+              const itemMuted = item.cardMuted ?? mutedInk;
+              const itemBtnBg = item.cardButtonBg ?? buttonBackground;
+              const itemBtnInk = item.cardButtonInk ?? buttonInk;
 
               const details = (
                 <>
-                  <p className="ir-desc" style={{ color: mutedInk }}>
+                  <p className="ir-desc" style={{ color: itemMuted }}>
                     {item.description}
                   </p>
                   {link && (
                     <span
                       className="ir-pill"
                       style={{
-                        background: buttonBackground,
-                        color: buttonInk,
+                        background: itemBtnBg,
+                        color: itemBtnInk,
                       }}
                     >
                       <span>{item.ctaLabel}</span>
@@ -237,9 +251,10 @@ export function StatsSection({
                   className={`ir-card${expanded ? " ir-active" : ""}`}
                   style={{
                     backgroundColor: item.accent,
-                    color: ink,
+                    color: itemInk,
                     borderRadius: radius,
-                  }}
+                    "--ir-arrow-border": `${itemInk}38`,
+                  } as React.CSSProperties}
                 >
                   {!expanded && (
                     <button
@@ -252,7 +267,7 @@ export function StatsSection({
                   )}
 
                   <div className="ir-head">
-                    <span className="ir-eyebrow" style={{ color: ink }}>
+                    <span className="ir-eyebrow" style={{ color: itemInk }}>
                       {item.category}
                     </span>
                     <span className="ir-arrow" aria-hidden="true">
@@ -261,10 +276,10 @@ export function StatsSection({
                   </div>
 
                   <div className="ir-main">
-                    <div className="ir-number" style={{ color: ink }}>
+                    <div className="ir-number" style={{ color: itemInk }}>
                       {item.value}
                     </div>
-                    <h3 className="ir-title" style={{ color: ink }}>
+                    <h3 className="ir-title" style={{ color: itemInk }}>
                       {item.label}
                     </h3>
                   </div>

@@ -5,11 +5,13 @@ import { useEffect, useRef } from "react";
 export function TornSeam({
   seed = 1,
   below = false,
+  inFlow = false,
   topColor = "#ffffff",
   bottomColor,
 }: {
   seed?: number;
   below?: boolean;
+  inFlow?: boolean;
   topColor?: string;
   bottomColor?: string;
 }) {
@@ -17,20 +19,37 @@ export function TornSeam({
   useEffect(() => {
     const el = ref.current!;
     const ctx = el.getContext("2d")!;
-    function render() {
+    let lastW = 0;
+    let lastH = 0;
+    function render(force = false) {
       const w = el.clientWidth,
         h = el.clientHeight;
-      if (el.width === w && el.height === h) return;
+      if (!w || !h) return;
+      if (!force && lastW === w && lastH === h) return;
+      lastW = w;
+      lastH = h;
       el.width = w;
       el.height = h;
+      ctx.clearRect(0, 0, w, h);
 
       const toWhite = bottomColor === "#ffffff";
-      const fromWhite = topColor === "#ffffff" && !!bottomColor && bottomColor !== "#ffffff";
+      const fromWhite =
+        topColor === "#ffffff" && !!bottomColor && bottomColor !== "#ffffff";
       const light = topColor === "#ffffff" && !fromWhite;
 
       // Top fill vs Bottom fill across the jagged edge
-      const topFill = fromWhite ? "#ffffff" : toWhite ? topColor : "#06130f";
-      const botFill = toWhite ? "#ffffff" : fromWhite ? bottomColor! : "#0c2620";
+      const topFill = inFlow
+        ? topColor || "#ffffff"
+        : fromWhite
+          ? "#ffffff"
+          : toWhite
+            ? topColor
+            : topColor || "#06130f";
+      const botFill = inFlow
+        ? bottomColor || "#06130f"
+        : toWhite
+          ? "#ffffff"
+          : bottomColor || "#0c2620";
 
       const text =
         "OZYNE SOLUTIONS   VAULT ERP   DESIGN   AI AUTOMATION   WEB   MOBILE   CLOUD   ";
@@ -44,17 +63,29 @@ export function TornSeam({
           0.034 * Math.cos(x / 22) +
           0.04 * rand();
         for (let y = 0; y < h; y += 14) {
-          if (toWhite || fromWhite) {
+          if (inFlow) {
+            const d = y / h - edge;
+            const isBottom = d + (rand() - 0.5) * 0.14 > 0;
+            ctx.fillStyle = isBottom ? botFill : topFill;
+            ctx.fillRect(x, y, 8, 14);
+            if (rand() < 0.88 - Math.abs(d) * 3.8) {
+              const isDarkTile = (isBottom ? botFill : topFill) === "#06130f" || (isBottom ? botFill : topFill) === "#081a15";
+              ctx.fillStyle = isDarkTile ? "#2fae88" : "#087b55";
+              ctx.fillText(
+                text[(x / 8 + 7 * y + seed) % text.length],
+                x + 1,
+                y + 10,
+              );
+            }
+          } else if (toWhite || fromWhite) {
             const d = y / h - edge;
             const isBottom = d + (rand() - 0.5) * 0.108 > 0;
-            // Only paint the color extending into the neighbor so underlying content isn't covered unnecessarily
             if (toWhite) {
               if (isBottom || d > -0.06) {
                 ctx.fillStyle = isBottom ? botFill : topFill;
                 ctx.fillRect(x, y, 8, 14);
               }
             } else {
-              // fromWhite: canvas sits below #studio (`top: -1px`), overlapping into dark ShowcaseSection
               if (!isBottom || d < 0.06) {
                 ctx.fillStyle = isBottom ? botFill : topFill;
                 ctx.fillRect(x, y, 8, 14);
@@ -63,6 +94,19 @@ export function TornSeam({
             if (rand() < 0.93 - Math.abs(d) * 3.7) {
               const onWhite = (toWhite && isBottom) || (fromWhite && !isBottom);
               ctx.fillStyle = onWhite ? "#0d8a63" : "#2fae88";
+              ctx.fillText(
+                text[(x / 8 + 7 * y + seed) % text.length],
+                x + 1,
+                y + 10,
+              );
+            }
+          } else if (bottomColor && topColor) {
+            const d = y / h - edge;
+            const isBottom = d + (rand() - 0.5) * 0.108 > 0;
+            ctx.fillStyle = isBottom ? botFill : topFill;
+            ctx.fillRect(x, y, 8, 14);
+            if (rand() < 0.93 - Math.abs(d) * 3.7) {
+              ctx.fillStyle = isBottom ? "#2fae88" : "#087b55";
               ctx.fillText(
                 text[(x / 8 + 7 * y + seed) % text.length],
                 x + 1,
@@ -88,11 +132,14 @@ export function TornSeam({
         }
       }
     }
-    const observer = new ResizeObserver(render);
+    render(true);
+    const observer = new ResizeObserver(() => render(false));
     const visibility = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) observer.observe(el);
-        else observer.unobserve(el);
+        if (entry.isIntersecting) {
+          render(true);
+          observer.observe(el);
+        } else observer.unobserve(el);
       },
       { rootMargin: "900px 0px" },
     );
@@ -101,13 +148,32 @@ export function TornSeam({
       visibility.disconnect();
       observer.disconnect();
     };
-  }, [seed, topColor, bottomColor]);
+  }, [seed, inFlow, topColor, bottomColor]);
+
+  if (inFlow) {
+    return (
+      <div
+        aria-hidden
+        data-seam
+        data-seam-inflow="true"
+        className="relative z-10 w-full overflow-hidden pointer-events-none select-none"
+        style={{
+          height: "clamp(108px, 11vw, 154px)",
+          marginBlock: "-1px",
+          backgroundColor: bottomColor || "#06130f",
+        }}
+      >
+        <canvas ref={ref} className="block size-full" />
+      </div>
+    );
+  }
+
   return (
     <div
       aria-hidden
       data-seam
       data-seam-below={below || undefined}
-      className="relative z-1 h-0 pointer-events-none"
+      className="relative z-10 h-0 pointer-events-none"
     >
       <canvas
         ref={ref}
